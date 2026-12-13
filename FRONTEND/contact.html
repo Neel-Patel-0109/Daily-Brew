@@ -1,0 +1,67 @@
+<!-- Purpose & Role: Customer support & inquiries page with instant Brew Buddy launch and demo form. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Support — Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="contact">
+  <div id="appChromeTop"></div>
+  <div class="page-spacer" aria-hidden="true"></div>
+
+  <main class="section container">
+    <span class="eyebrow">Care & Orders</span>
+    <h1 style="margin-top:6px;">Talk to Daily Brew</h1>
+    <p style="color:var(--muted-mocha); max-width:58ch; margin-top:8px;">
+      Need help tracking an order, reporting a leaked bottle, or asking about caffeine & ratios? Chat with Brew Buddy below or send us a message directly.
+    </p>
+
+    <div class="product-sections">
+      <div class="surface-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+        <div>
+          <span class="eyebrow">Instant AI Help</span>
+          <h2 style="font-size:1.55rem; margin:6px 0 8px;">Ask Brew Buddy Now</h2>
+          <p style="font-size:var(--text-sm); color:var(--muted-mocha);">
+            Get quick answers on cold brew storage, caffeine content, brewing ratios, delivery timelines, and product picks from our virtual barista.
+          </p>
+        </div>
+        <button type="button" id="contactOpenChatBtn" class="btn btn-primary">Open Brew Buddy Chat</button>
+      </div>
+
+      <form id="contactDemoForm" class="surface-card" style="display:flex; flex-direction:column; gap:12px;">
+        <h2 style="font-size:1.45rem;">Send Support Message</h2>
+        <div class="float-field">
+          <input id="contactName" type="text" placeholder=" " required />
+          <label for="contactName">Your Name</label>
+        </div>
+        <div class="float-field">
+          <input id="contactEmail" type="email" placeholder=" " required />
+          <label for="contactEmail">Email Address</label>
+        </div>
+        <div class="float-field">
+          <input id="contactMessage" type="text" placeholder=" " required />
+          <label for="contactMessage">How can we help?</label>
+        </div>
+        <button type="submit" class="btn btn-dark">Send Message</button>
+        <p id="contactDemoStatus" style="font-size:var(--text-xs); color:var(--offer-green); font-weight:600;"></p>
+      </form>
+    </div>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>

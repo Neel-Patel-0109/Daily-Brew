@@ -1,0 +1,74 @@
+<!-- Purpose & Role: Daily Brew preparation ratios, cold brew dilution tips, and storage guide. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew Guide — Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="brew-guide">
+  <div id="appChromeTop"></div>
+  <div class="page-spacer" aria-hidden="true"></div>
+
+  <main class="section container">
+    <span class="eyebrow">Ratios & Storage</span>
+    <h1 style="margin-top:6px;">Daily Brew Preparation Guide</h1>
+    <p style="color:var(--muted-mocha); max-width:60ch; margin-top:10px;">
+      Simple measurements across Cold Brew bottles, Chikmagalur whole beans, and pure freeze-dried instant blends.
+    </p>
+
+    <div class="product-sections">
+      <article class="surface-card" data-reveal>
+        <span class="eyebrow">01 · Cold Brew 200 ml</span>
+        <h2 style="font-size:1.55rem; margin:6px 0 10px;">Ready Straight or 1:1 Over Ice</h2>
+        <p style="font-size:var(--text-sm); color:var(--muted-mocha); margin-bottom:10px;">
+          Keep refrigerated at 2–6°C. Pour straight over 4 ice cubes for crisp black cold brew, or mix 100 ml cold brew with 100 ml chilled oat/dairy milk.
+        </p>
+        <a href="/product?product=classic-cold-brew" class="btn btn-outline">See Classic Cold Brew</a>
+      </article>
+
+      <article class="surface-card" data-reveal>
+        <span class="eyebrow">02 · Whole Coffee Beans</span>
+        <h2 style="font-size:1.55rem; margin:6px 0 10px;">1:15 Hot · 1:8 DIY Cold Brew</h2>
+        <p style="font-size:var(--text-sm); color:var(--muted-mocha); margin-bottom:10px;">
+          For pour-over or French press, use 16 g medium-coarse coffee with 240 ml water at 92–94°C for 4 minutes. Store tins airtight away from light.
+        </p>
+        <a href="/product?product=original-roast-beans" class="btn btn-outline">See Whole Beans</a>
+      </article>
+
+      <article class="surface-card" data-reveal>
+        <span class="eyebrow">03 · Instant Blend Jar</span>
+        <h2 style="font-size:1.55rem; margin:6px 0 10px;">1 Teaspoon in 150 ml Liquid</h2>
+        <p style="font-size:var(--text-sm); color:var(--muted-mocha); margin-bottom:10px;">
+          Dissolve 2 g (1 level teaspoon) freeze-dried Arabica in hot water for black coffee, or whisk with 20 ml warm water first before adding chilled milk.
+        </p>
+        <a href="/product?product=classic-instant-coffee" class="btn btn-outline">See Instant Coffee</a>
+      </article>
+
+      <article class="surface-card" data-reveal>
+        <span class="eyebrow">04 · Ask Live Barista AI</span>
+        <h2 style="font-size:1.55rem; margin:6px 0 10px;">Custom Caffeine & Recipe Help</h2>
+        <p style="font-size:var(--text-sm); color:var(--muted-mocha); margin-bottom:10px;">
+          Open Brew Buddy at the bottom-left anytime to check caffeine per bottle, storage shelf life, or order policy answers grounded in our knowledge base.
+        </p>
+        <a href="/shop" class="btn btn-primary">Explore Coffees</a>
+      </article>
+    </div>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>

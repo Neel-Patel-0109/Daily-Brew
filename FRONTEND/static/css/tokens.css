@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Purpose & Role: Design tokens for Daily Brew (Part A Static Storefront).
+   Defines exact brand palette, fluid clamp() typography scales, 8px spacing,
+   radii, layered warm shadows, and subtle noise grain pattern.
+   ========================================================================== */
+
+:root {
+  /* Brand Color Palette */
+  --espresso: #3E2723;
+  --text-roast: #2B1B17;
+  --caramel: #C8793A;
+  --caramel-deep: #A45C24;
+  --bg-cream: #FAF4EB;
+  --bg-latte: #F0E3D0;
+  --muted-mocha: #66564C; /* Darkened slightly from #7A6A60 for >= 4.5:1 AA contrast on cream/latte */
+  --muted-mocha-light: #7A6A60;
+  --offer-green: #2F5D50;
+  --ivory: #FFFDF9;
+  --border-warm: #E3D3BE;
+  --border-strong: #C9B398;
+
+  /* Dynamic per-product accent (overridden inline via JSON data) */
+  --product-accent: #C8793A;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale (clamp from 375px mobile to 1280px+ desktop) */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+  --text-sm: clamp(0.86rem, 0.84rem + 0.15vw, 0.94rem);
+  --text-base: clamp(0.96rem, 0.93rem + 0.2vw, 1.05rem);
+  --text-lg: clamp(1.12rem, 1.04rem + 0.45vw, 1.32rem);
+  --text-h3: clamp(1.25rem, 1.12rem + 0.7vw, 1.65rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 2vw, 2.85rem);
+  --text-h1: clamp(2.3rem, 1.55rem + 3.8vw, 4.75rem);
+
+  /* 8px Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  /* Radii & Shadows */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 24px rgba(43, 27, 23, 0.06);
+  --shadow-card: 0 14px 36px rgba(43, 27, 23, 0.09);
+  --shadow-float: 0 20px 48px rgba(43, 27, 23, 0.18);
+
+  /* Layout */
+  --container-max: 1260px;
+  --nav-h: 68px;
+  --banner-h: 0px; /* Updated dynamically by banner.js when offer is visible */
+}

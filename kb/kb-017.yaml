@@ -1,0 +1,19 @@
+id: kb-017
+topic: payment-support
+title: Accepted Payment Methods, Failed Payments, and Double Charges
+text: "Daily Brew accepts UPI (Google Pay, PhonePe, Paytm), credit and debit cards, net banking, and major wallets, plus Cash on Delivery (COD) on serviceable pin codes for orders up to ₹3,000 (₹30 COD handling fee; prepaid orders have no handling fee). If money was deducted from your bank or UPI app during a failed checkout without an order confirmation email, banks usually auto-reverse the amount within 3–5 business days. For duplicate charges or debits not reversed after 5 business days, share your UPI UTR or payment reference number and registered phone/email with support."
+keywords:
+  - payment failed
+  - money debited no order
+  - double charge
+  - charged twice
+  - UPI payment
+  - Cash on Delivery
+  - COD fee
+  - UTR number
+  - payment confirmation
+example_questions:
+  - My UPI payment failed but money got deducted from my account.
+  - I was charged twice for the same order, how do I get my money back?
+  - Do you offer Cash on Delivery and is there an extra charge?
+  - What payment methods does Daily Brew accept?

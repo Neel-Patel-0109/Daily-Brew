@@ -1,0 +1,21 @@
+# Purpose & Role: Git ignore rules to keep secrets, runtime caches, and Python build artifacts out of version control.
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime cache files
+cache/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db

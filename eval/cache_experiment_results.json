@@ -1,0 +1,44 @@
+{
+  "evaluated_at_utc": "2026-12-12T22:57:18.832101+00:00",
+  "model": "openai/gpt-oss-120b",
+  "static_question": "How do I make cold brew at home using coarse-ground coffee?",
+  "first_call_miss": {
+    "cache_hit": false,
+    "cache_status": "miss",
+    "input_tokens": 507,
+    "output_tokens": 150,
+    "latency_s": 2.27,
+    "llm_latency_s": 2.26
+  },
+  "second_call_hit": {
+    "cache_hit": true,
+    "cache_status": "hit",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0003,
+    "llm_latency_s": 0.0
+  },
+  "dynamic_bypass_question": "My tracking link says delivered this morning, but I haven't received my coffee parcel—what should I do?",
+  "dynamic_call_1": {
+    "cache_hit": false,
+    "cache_status": "bypass_dynamic",
+    "input_tokens": 287,
+    "output_tokens": 205,
+    "latency_s": 2.18
+  },
+  "dynamic_call_2": {
+    "cache_hit": false,
+    "cache_status": "bypass_dynamic",
+    "input_tokens": 287,
+    "output_tokens": 194,
+    "latency_s": 2.15
+  },
+  "kb_invalidation_check": {
+    "kb_hash_before": "3bc4ae3e34a93bbf623ce3358f96616c7e74c00818e4e0f5d57d71f4c7e4567d",
+    "kb_hash_after": "c420d87c4abf498702f7aa56a8b0465342e7301a12f18eab29121c4058ecb6f2",
+    "before_edit_second_call_hit": true,
+    "after_edit_call_hit": false,
+    "after_edit_call_status": "miss",
+    "after_edit_input_tokens": 507
+  }
+}

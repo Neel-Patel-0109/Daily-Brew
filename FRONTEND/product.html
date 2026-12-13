@@ -1,0 +1,33 @@
+<!-- Purpose & Role: Single reusable data-driven Daily Brew product page template
+     rendered dynamically from ?product=<id> via /api/products or /data/products/*.json. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Details — Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="product">
+  <div id="appChromeTop"></div>
+  <div class="page-spacer" aria-hidden="true"></div>
+
+  <main id="productDetailHost" class="container" style="padding-top: var(--space-3); padding-bottom: var(--space-8);">
+    <div class="skeleton-card" aria-hidden="true"></div>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>

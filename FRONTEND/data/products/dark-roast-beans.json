@@ -1,0 +1,71 @@
+{
+  "id": "dark-roast-beans",
+  "name": "Daily Brew Dark Roast Beans",
+  "shortName": "Dark Roast",
+  "subtitle": "250 g reserve tin",
+  "category": "Coffee Beans",
+  "packType": "tin",
+  "accent": "#2F5D50",
+  "price": 429,
+  "mrp": 490,
+  "rating": 4.8,
+  "reviewCount": 2,
+  "featured": false,
+  "bestSeller": false,
+  "packColors": {
+    "body": "#2B1B17",
+    "label": "#FAF4EB",
+    "cap": "#C8793A",
+    "accent": "#2F5D50"
+  },
+  "tagline": "Deep cocoa body and bold crema engineered for moka pots, espresso, and milk.",
+  "description": "Roasted longer to unlock velvety molasses sweetness and low-acidity strength that shines boldly through steamed milk, flat whites, and iced lattes.",
+  "benefits": [
+    "Full-bodied dark cocoa richness built to cut cleanly through milk.",
+    "Low-acidity roast profile ideal for espresso machines and moka pots.",
+    "Pure 100% Arabica packed fresh in a reusable airtight tin."
+  ],
+  "ingredients": [
+    "100% Dark-Roasted Arabica Coffee Beans"
+  ],
+  "howToServe": [
+    "Grind fine-medium for moka pot or coarse for bold French press (1:15 ratio).",
+    "Brew with 90–96°C water—avoid pouring boiling water directly onto grounds.",
+    "Store airtight away from sunlight and enjoy within 4 weeks of opening."
+  ],
+  "faqs": [
+    {
+      "q": "Is Dark Roast good for milk drinks?",
+      "a": "Yes, its deep dark-chocolate body pairs wonderfully with dairy or oat milk."
+    },
+    {
+      "q": "Does it contain robusta or chicory?",
+      "a": "No—100% pure roasted Arabica beans only."
+    },
+    {
+      "q": "How do I keep it from tasting bitter?",
+      "a": "Keep water around 90–96°C instead of boiling and stick to a 1:15 ratio."
+    },
+    {
+      "q": "How long does it stay fresh once opened?",
+      "a": "Keep airtight away from sunlight and finish within 4 weeks."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Karan B.",
+      "rating": 5,
+      "title": "Moka pot perfection",
+      "text": "Demo review: Thick body and dark chocolate taste without tasting scorched.",
+      "isDemo": true
+    },
+    {
+      "author": "Shreya M.",
+      "rating": 5,
+      "title": "Bold morning latte",
+      "text": "Demo review: Holds its rich coffee flavor even with plenty of steamed milk.",
+      "isDemo": true
+    }
+  ],
+  "image": "/assets/products/dark-roast-beans.webp"
+}

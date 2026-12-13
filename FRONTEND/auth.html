@@ -1,0 +1,122 @@
+<!-- Purpose & Role: Centered split Sign In / Sign Up page fitting inside one viewport
+     with horizontal sliding panel swap & dual-form glide transition, completely blank
+     un-prefilled inputs until user types, and demo-only localStorage session management. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In or Join — Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="auth">
+  <div id="appChromeTop"></div>
+  <div class="page-spacer" aria-hidden="true"></div>
+
+  <main class="container auth-page-main">
+    <section id="authSplitCard" class="auth-split">
+      <div class="auth-panel-visual">
+        <img src="/assets/auth-panel.webp" alt="Chilled cold brew coffee poured over ice" />
+        <div class="auth-panel-visual__scrim">
+          <span id="authVisualTag" class="eyebrow" style="color:#E4A666;">Welcome Back</span>
+          <h1 id="authVisualTitle" style="color:var(--bg-cream); font-size: clamp(1.45rem, 2.8vw, 2.1rem); margin-top:6px;">
+            Your next chilled bottle is two clicks away.
+          </h1>
+          <p style="font-size:0.74rem; color: rgba(250,244,235,0.78); margin-top:6px;">
+            Enter your details when ready to continue.
+          </p>
+        </div>
+      </div>
+
+      <div class="auth-panel-form">
+        <div id="authSliderViewport" class="auth-forms-viewport">
+          <div class="auth-forms-track">
+            <!-- Slide 1: Sign In Form -->
+            <form id="signInForm" class="auth-form-slide" autocomplete="off" novalidate>
+              <div>
+                <span class="eyebrow">Daily Brew Member</span>
+                <h2 style="font-size:1.65rem; margin-top:2px;">Sign In</h2>
+              </div>
+              <div class="auth-field">
+                <label for="loginEmail">Email Address</label>
+                <input id="loginEmail" name="email" type="email" autocomplete="off" value="" required />
+              </div>
+              <div class="auth-field">
+                <label for="loginPhone">Mobile Number</label>
+                <input id="loginPhone" name="phone" type="tel" inputmode="numeric" autocomplete="off" value="" required />
+              </div>
+              <div class="auth-field">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" name="password" type="password" autocomplete="new-password" value="" minlength="6" required />
+              </div>
+              <p id="signInError" class="auth-error-msg" role="alert"></p>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Sign In & Continue</button>
+              <div style="text-align:center; font-size:var(--text-sm); color:var(--muted-mocha);">
+                New to Daily Brew?
+                <button type="button" id="switchToSignupBtn" style="border:0; background:transparent; color:var(--espresso); font-weight:700; text-decoration:underline; min-height:34px;">← Create an account</button>
+              </div>
+            </form>
+
+            <!-- Slide 2: Sign Up Form -->
+            <form id="signUpForm" class="auth-form-slide" autocomplete="off" novalidate>
+              <div>
+                <span class="eyebrow">First Pour Member</span>
+                <h2 style="font-size:1.65rem; margin-top:2px;">Create Account</h2>
+              </div>
+              <div class="auth-two-col">
+                <div class="auth-field">
+                  <label for="regName">Full Name</label>
+                  <input id="regName" name="fullName" type="text" autocomplete="off" value="" required />
+                </div>
+                <div class="auth-field">
+                  <label for="regPhone">Mobile Number</label>
+                  <input id="regPhone" name="phone" type="tel" inputmode="numeric" autocomplete="off" value="" required />
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="regEmail">Email Address</label>
+                <input id="regEmail" name="email" type="email" autocomplete="off" value="" required />
+              </div>
+              <div class="auth-field">
+                <label for="regPassword">Create Password</label>
+                <input id="regPassword" name="password" type="password" autocomplete="new-password" value="" minlength="6" required />
+              </div>
+              <p id="signUpError" class="auth-error-msg" role="alert"></p>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Join Daily Brew</button>
+              <div style="text-align:center; font-size:var(--text-sm); color:var(--muted-mocha);">
+                Already have an account?
+                <button type="button" id="switchToSigninBtn" style="border:0; background:transparent; color:var(--espresso); font-weight:700; text-decoration:underline; min-height:34px;">Sign In →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Signed In Summary -->
+        <div id="signedInCard" hidden style="display:flex; flex-direction:column; gap:12px;">
+          <span class="eyebrow" style="color:var(--offer-green);">Signed In</span>
+          <h2 style="font-size:1.8rem;">Hello, <span data-auth-name></span></h2>
+          <p style="font-size:var(--text-sm); color:var(--muted-mocha);">
+            Active profile: <strong data-auth-email></strong> · <strong data-auth-phone></strong>
+          </p>
+          <a href="/checkout" class="btn btn-primary">Go to Checkout</a>
+          <button type="button" id="demoSignOutBtn" class="btn btn-outline">Sign Out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>

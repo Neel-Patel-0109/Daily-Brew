@@ -1,0 +1,71 @@
+{
+  "id": "classic-instant-coffee",
+  "name": "Daily Brew Classic Instant Coffee",
+  "shortName": "Classic Instant",
+  "subtitle": "100 g pouch / sachet pack",
+  "category": "Instant Coffee",
+  "packType": "sachet",
+  "accent": "#A44D35",
+  "price": 249,
+  "mrp": 299,
+  "rating": 4.8,
+  "reviewCount": 2,
+  "featured": true,
+  "bestSeller": true,
+  "packColors": {
+    "body": "#A44D35",
+    "label": "#FAF4EB",
+    "cap": "#3E2723",
+    "accent": "#A44D35"
+  },
+  "tagline": "100% pure freeze-dried Arabica granules—zero chicory, ready in 10 seconds.",
+  "description": "Gentle freeze-drying preserves fresh roast aromatics in ultra-soluble granules with zero chicory. Stir into hot water or pre-dissolve for frothy iced lattes anywhere.",
+  "benefits": [
+    "100% pure freeze-dried Arabica with zero chicory or fillers.",
+    "Dissolves in seconds for effortless hot cups or iced coffee on the go.",
+    "Gentle ~60 mg caffeine per cup suits mornings and afternoon focus."
+  ],
+  "ingredients": [
+    "100% Pure Freeze-Dried Coffee Granules (No Chicory)"
+  ],
+  "howToServe": [
+    "Hot cup: stir 1 teaspoon (~2 g) into 150–180 ml hot water or hot milk.",
+    "Iced cup: dissolve 1 teaspoon in 30 ml warm water first to prevent clumping, then pour over ice and cold milk.",
+    "Keep sealed tightly in a cool, dry cupboard and finish within 3 months of opening."
+  ],
+  "faqs": [
+    {
+      "q": "Does Daily Brew Classic Instant Coffee contain chicory?",
+      "a": "No, it is 100% pure freeze-dried coffee with zero chicory."
+    },
+    {
+      "q": "How do I prevent clumping in cold milk?",
+      "a": "Dissolve 1 teaspoon in 30 ml warm water first before adding ice and cold milk."
+    },
+    {
+      "q": "How much caffeine is in one cup?",
+      "a": "About 60 mg of caffeine per 2 g cup."
+    },
+    {
+      "q": "What is the shelf life?",
+      "a": "12 months unopened in a cool dry place; finish within 3 months after opening."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Riya C.",
+      "rating": 5,
+      "title": "No burnt taste",
+      "text": "Demo review: Clean pure coffee aroma and zero bitterness when pre-dissolved for iced coffee.",
+      "isDemo": true
+    },
+    {
+      "author": "Aditya S.",
+      "rating": 5,
+      "title": "Travel essential",
+      "text": "Demo review: Super fast every morning and great value at ₹249.",
+      "isDemo": true
+    }
+  ],
+  "image": "/assets/products/classic-instant-coffee.webp"
+}

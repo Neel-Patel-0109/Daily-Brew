@@ -1,0 +1,71 @@
+{
+  "id": "original-roast-beans",
+  "name": "Daily Brew Original Roast Beans",
+  "shortName": "Original Roast",
+  "subtitle": "250 g coffee tin",
+  "category": "Coffee Beans",
+  "packType": "tin",
+  "accent": "#8C5835",
+  "price": 399,
+  "mrp": 450,
+  "rating": 4.9,
+  "reviewCount": 2,
+  "featured": true,
+  "bestSeller": true,
+  "packColors": {
+    "body": "#F0E3D0",
+    "label": "#FAF4EB",
+    "cap": "#3E2723",
+    "accent": "#8C5835"
+  },
+  "tagline": "Medium-dark 100% Arabica beans with caramel and toasted almond warmth.",
+  "description": "Small-batch roasted in a resealable aroma tin for French press, pour-over, moka pot, or overnight home cold brew. Balanced sweetness with comforting nutty caramel depth.",
+  "benefits": [
+    "Versatile medium-dark roast suited for hot brews and 12–16 hour home cold brew.",
+    "100% Arabica beans sealed in an airtight tin to preserve aroma.",
+    "Consistent grind-friendly roast for French press, V60, or moka pot."
+  ],
+  "ingredients": [
+    "100% Roasted Arabica Coffee Beans"
+  ],
+  "howToServe": [
+    "Hot brew: use 1:15 coffee-to-water ratio (15 g ground coffee per 225 ml water at 90–96°C).",
+    "Home cold brew: mix 1 part coarse-ground coffee with 8 parts cold water, steep in fridge 12–16 hours, then strain.",
+    "Keep airtight away from sunlight and use within 4 weeks of opening."
+  ],
+  "faqs": [
+    {
+      "q": "Can I make cold brew at home with these beans?",
+      "a": "Yes! Mix 1 part coarse-ground coffee with 8 parts cold water, steep 12–16 hours in the fridge, and strain."
+    },
+    {
+      "q": "What ratio works best for French press?",
+      "a": "Use 15 g coarse-ground coffee with 225 ml water (90–96°C) and steep for 4 minutes."
+    },
+    {
+      "q": "Should I store beans in the freezer?",
+      "a": "No—store in an airtight container away from sunlight and use within 4 weeks of opening."
+    },
+    {
+      "q": "How much caffeine is in a brewed cup?",
+      "a": "Typically 95–120 mg per 200 ml cup depending on brew strength."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Pranav J.",
+      "rating": 5,
+      "title": "Rich French press cup",
+      "text": "Demo review: Sweet caramel finish and works great for weekend cold brew batches.",
+      "isDemo": true
+    },
+    {
+      "author": "Tara L.",
+      "rating": 5,
+      "title": "Fresh every morning",
+      "text": "Demo review: Reliable roast across both pour-over and moka pot.",
+      "isDemo": true
+    }
+  ],
+  "image": "/assets/products/original-roast-beans.webp"
+}

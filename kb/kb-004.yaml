@@ -1,0 +1,17 @@
+id: kb-004
+topic: orders
+title: Standard Order Dispatch, Delivery Timeline, and Order Status Handover
+text: "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team."
+keywords:
+  - dispatch timeline
+  - 1-2 business days
+  - delivery timeline
+  - 3-7 business days
+  - pin code
+  - order number
+  - support team handover
+example_questions:
+  - How many days does shipping and delivery take?
+  - When will my order ship?
+  - How long does delivery take to my pin code?
+  - Can you check my order status?

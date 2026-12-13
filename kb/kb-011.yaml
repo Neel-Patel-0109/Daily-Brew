@@ -1,0 +1,19 @@
+id: kb-011
+topic: shipping-delivery
+title: Shipping Fees, Free Shipping Threshold, Couriers, and Delivery Delays
+text: "Daily Brew offers free shipping on orders of ₹499 and above; orders below ₹499 carry a flat ₹49 shipping fee. We ship across serviceable Indian pin codes through trusted courier partners including Delhivery and BlueDart. Metro cities usually receive deliveries toward the earlier end of the standard window, while remote pin codes may take up to 7 business days. If your package has not moved or has exceeded 7 business days after dispatch, share your order number with our support team so we can raise a courier escalation."
+keywords:
+  - shipping charges
+  - free delivery threshold
+  - delivery fee
+  - courier partners
+  - Delhivery
+  - BlueDart
+  - pin code serviceability
+  - late delivery
+  - courier delay
+example_questions:
+  - Is shipping free or do you charge a delivery fee?
+  - Which courier partners does Daily Brew use?
+  - Do you deliver to my city or pin code?
+  - Delivery kab tak aayegi if it has been more than a week?

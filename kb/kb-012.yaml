@@ -1,0 +1,19 @@
+id: kb-012
+topic: order-tracking
+title: Tracking Your Order, Delivery Status Updates, and Missing Packages
+text: "Once your order moves from packed to shipped, we send an SMS and email containing your courier name and AWB tracking link so you can follow live delivery updates. If your order hasn't arrived, check the AWB tracking link first—if tracking shows no update for more than 48 hours or shows delivered when you did not receive the parcel, check with family, neighbors, or building security and contact our support team within 48 hours with your order number (for example, DB10231) so we can investigate immediately."
+keywords:
+  - where is my order
+  - order not arrived
+  - delivery status
+  - track my purchase
+  - tracking link
+  - AWB number
+  - marked delivered not received
+  - order stuck in transit
+  - missing parcel
+example_questions:
+  - Where is my order?
+  - My coffee hasn't arrived yet.
+  - Can I check my delivery status or AWB tracking link?
+  - Tracking says delivered, but I didn't receive my package.

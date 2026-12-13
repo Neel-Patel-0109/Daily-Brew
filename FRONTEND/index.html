@@ -1,0 +1,246 @@
+<!-- Purpose & Role: Daily Brew storefront home page featuring sliced 6-strip intro,
+     video hero with floating bottle & parallax beans, marquee, liquid wave,
+     featured & best-seller collections, pinned 4-stage Bean-to-Bottle story,
+     reviews strip, and newsletter signup. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Slow-Steeped Cold Brew, Beans & Instant Coffee</title>
+  <meta name="description" content="Small-batch 16-hour cold brew coffee, roasted whole beans, and freeze-dried instant blends delivered chilled across India." />
+  <link rel="preload" as="image" href="/assets/hero-poster.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="home">
+  <div id="appChromeTop"></div>
+
+  <!-- 6-strip sliced scroll intro overlay (runs once per session via motion.js) -->
+  <div id="slicedIntro" class="sliced-intro" aria-hidden="true">
+    <div class="sliced-strip"></div>
+    <div class="sliced-strip"></div>
+    <div class="sliced-strip"></div>
+    <div class="sliced-strip"></div>
+    <div class="sliced-strip"></div>
+    <div class="sliced-strip"></div>
+    <div class="sliced-intro__cue">
+      <span class="sliced-intro__pill">Daily Brew · Scroll or Click to Reveal ↓</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero with <3MB dark WebM coffee pour + parallax beans -->
+    <section class="hero-wrap">
+      <div class="hero-media">
+        <video id="heroVideo" muted loop playsinline autoplay preload="metadata" poster="/assets/hero-poster.webp" aria-hidden="true">
+          <source src="/assets/hero.webm" type="video/webm" />
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-beans" aria-hidden="true">
+        <svg class="parallax-bean" data-speed="35" style="top:18%; left:8%;" viewBox="0 0 36 24"><ellipse cx="18" cy="12" rx="16" ry="10" fill="#C8793A"/><path d="M5 12 Q18 7 31 12" stroke="#2B1B17" stroke-width="2" fill="none"/></svg>
+        <svg class="parallax-bean" data-speed="55" style="top:32%; right:12%;" viewBox="0 0 36 24"><ellipse cx="18" cy="12" rx="16" ry="10" fill="#D9BE9B"/><path d="M5 12 Q18 17 31 12" stroke="#2B1B17" stroke-width="2" fill="none"/></svg>
+        <svg class="parallax-bean" data-speed="42" style="bottom:20%; left:44%;" viewBox="0 0 36 24"><ellipse cx="18" cy="12" rx="16" ry="10" fill="#76513A"/><path d="M5 12 Q18 7 31 12" stroke="#FAF4EB" stroke-width="1.6" fill="none"/></svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-line-mask"><span class="eyebrow" style="color:#E4A666;">Small-Batch 16-Hour Steep</span></span>
+          <h1 class="hero-title">
+            <span class="hero-line-mask"><span>Velvet Cold Brew,</span></span>
+            <span class="hero-line-mask"><span><em>Poured</em> For Daily Calm.</span></span>
+          </h1>
+          <p class="hero-line-mask">
+            <span class="hero-sub">Zero sugar, zero preservatives—slow-steeped Indian Arabica cold brew, whole roasted beans, and freeze-dried instant blends delivered chilled to your door.</span>
+          </p>
+          <div class="hero-ctas">
+            <a href="/shop" class="btn btn-primary" data-magnetic>Shop Coffees</a>
+            <a href="/brew-guide" class="btn btn-ghost-light">Explore Brew Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-velocity reactive continuous marquee (4 identical spans = exact -50% loop) -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div id="marqueeTrack" class="marquee-track">
+        <span>COLD BREW • SMALL BATCH • 16-HOUR STEEP • ZERO ADDED SUGAR • 100% INDIAN ARABICA • CHILLED DELIVERY •</span>
+        <span>COLD BREW • SMALL BATCH • 16-HOUR STEEP • ZERO ADDED SUGAR • 100% INDIAN ARABICA • CHILLED DELIVERY •</span>
+        <span>COLD BREW • SMALL BATCH • 16-HOUR STEEP • ZERO ADDED SUGAR • 100% INDIAN ARABICA • CHILLED DELIVERY •</span>
+        <span>COLD BREW • SMALL BATCH • 16-HOUR STEEP • ZERO ADDED SUGAR • 100% INDIAN ARABICA • CHILLED DELIVERY •</span>
+      </div>
+    </div>
+
+    <!-- Seamless repeating 2-cycle SVG liquid wave divider -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 2400 60" preserveAspectRatio="none">
+        <path d="M0,22 C300,56 900,-6 1200,22 C1500,50 2100,-6 2400,22 L2400,0 L0,0 Z" fill="#3E2723" />
+      </svg>
+    </div>
+
+    <!-- Featured Collection -->
+    <section class="section container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Fresh From the Tank</span>
+          <h2>Featured Collection</h2>
+        </div>
+        <a href="/shop" class="btn btn-outline">View All 6 Coffees</a>
+      </div>
+      <div id="featuredGrid" class="shop-editorial-grid">
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+        <div class="skeleton-card" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Shop By Brew Style Category Tiles -->
+    <section class="section container" style="padding-top:0;">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Three Rituals</span>
+          <h2>Pick Your Daily Pour</h2>
+        </div>
+      </div>
+      <div class="cat-tiles" data-reveal>
+        <a href="/shop?category=Cold%20Brew" class="cat-tile">
+          <span class="eyebrow">Ready Over Ice</span>
+          <h3>Cold Brew Bottles</h3>
+          <p style="font-size:var(--text-sm); color:var(--muted-mocha);">16-hour slow-steeped 200 ml glass bottles—smooth, clean, and low acidity.</p>
+        </a>
+        <a href="/shop?category=Coffee%20Beans" class="cat-tile">
+          <span class="eyebrow">Whole & Custom Grind</span>
+          <h3>Roasted Beans</h3>
+          <p style="font-size:var(--text-sm); color:var(--muted-mocha);">Chikmagalur & Coorg Arabica tins roasted fresh in tight small batches.</p>
+        </a>
+        <a href="/shop?category=Instant%20Coffee" class="cat-tile">
+          <span class="eyebrow">30-Second Cup</span>
+          <h3>Instant Blends</h3>
+          <p style="font-size:var(--text-sm); color:var(--muted-mocha);">Freeze-dried 100% pure coffee crystals with zero chicory or fillers.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pinned 4-stage "From Bean to Bottle" Scroll Storytelling -->
+    <section id="brewStoryBand" class="section brew-story-band">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: var(--space-3);">
+          <div>
+            <span class="eyebrow">Our Craft</span>
+            <h2>From Bean to Chilled Bottle</h2>
+          </div>
+        </div>
+        <div class="brew-story-layout">
+          <div class="brew-morph-stage">
+            <div class="steam-wisps" aria-hidden="true">
+              <span class="steam-wisp"></span>
+              <span class="steam-wisp"></span>
+              <span class="steam-wisp"></span>
+            </div>
+            <svg id="brewMorphSvg" viewBox="0 0 240 240" width="220" height="220" role="img" aria-label="4-stage cold brew crafting diagram">
+              <!-- Stage 0: Whole Bean -->
+              <g data-morph-stage="0">
+                <ellipse cx="120" cy="120" rx="58" ry="42" fill="#3E2723" transform="rotate(-20 120 120)" />
+                <path d="M78 136 Q120 108 162 104" stroke="#FAF4EB" stroke-width="5" stroke-linecap="round" fill="none" />
+              </g>
+              <!-- Stage 1: Coarse Steep Jar -->
+              <g data-morph-stage="1" opacity="0">
+                <rect x="74" y="54" width="92" height="132" rx="18" fill="#F0E3D0" stroke="#3E2723" stroke-width="5" />
+                <rect x="82" y="100" width="76" height="78" rx="10" fill="#76513A" />
+                <circle cx="105" cy="145" r="5" fill="#2B1B17" /><circle cx="130" cy="132" r="5" fill="#2B1B17" /><circle cx="120" cy="158" r="5" fill="#2B1B17" />
+              </g>
+              <!-- Stage 2: Double Filtration -->
+              <g data-morph-stage="2" opacity="0">
+                <polygon points="62,56 178,56 132,126 108,126" fill="#C8793A" />
+                <path d="M120 132 L120 156" stroke="#3E2723" stroke-width="5" stroke-dasharray="6 6" />
+                <rect x="84" y="160" width="72" height="44" rx="10" fill="#3E2723" />
+              </g>
+              <!-- Stage 3: Sealed 200ml Cold Brew Bottle -->
+              <g data-morph-stage="3" opacity="0">
+                <rect x="102" y="34" width="36" height="26" rx="6" fill="#2B1B17" />
+                <path d="M102 60 L138 60 L156 96 L156 196 Q156 208 144 208 L96 208 Q84 208 84 196 L84 96 Z" fill="#4A271B" />
+                <rect x="90" y="108" width="60" height="68" rx="8" fill="#FAF4EB" />
+                <rect x="90" y="108" width="60" height="10" rx="4" fill="#C8793A" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="brew-stages-list">
+            <div class="brew-stage-step is-active" data-stage="0">
+              <span class="eyebrow">01 · Coarse Grind</span>
+              <h3 style="font-size:1.3rem; margin-block:4px;">Roasted to Sweet Spot</h3>
+              <p style="font-size:var(--text-sm); color:var(--muted-mocha);">Single-estate Arabica beans ground coarse like sea salt so unwanted bitterness stays behind.</p>
+            </div>
+            <div class="brew-stage-step" data-stage="1">
+              <span class="eyebrow">02 · 16-Hour Cold Steep</span>
+              <h3 style="font-size:1.3rem; margin-block:4px;">Slow Extraction at 4°C</h3>
+              <p style="font-size:var(--text-sm); color:var(--muted-mocha);">Triple-filtered chilled water draws out chocolatey sweetness over 16 calm hours.</p>
+            </div>
+            <div class="brew-stage-step" data-stage="2">
+              <span class="eyebrow">03 · Double Paper Strain</span>
+              <h3 style="font-size:1.3rem; margin-block:4px;">Silky Zero-Grit Clarity</h3>
+              <p style="font-size:var(--text-sm); color:var(--muted-mocha);">Two slow micro-paper passes remove cloudy oils for a crisp, tea-like finish over ice.</p>
+            </div>
+            <div class="brew-stage-step" data-stage="3">
+              <span class="eyebrow">04 · Bottled Chilled</span>
+              <h3 style="font-size:1.3rem; margin-block:4px;">Ready in 200 ml Packs</h3>
+              <p style="font-size:var(--text-sm); color:var(--muted-mocha);">Nitrogen-flushed and sealed cold so every 6-pack stays bright for 60 days refrigerated.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Customer Favorites</span>
+          <h2>Best Sellers</h2>
+        </div>
+        <a href="/shop" class="btn btn-outline">Browse Catalog</a>
+      </div>
+      <div id="bestSellersGrid" class="shop-editorial-grid"></div>
+    </section>
+
+    <!-- Community Reviews & Newsletter -->
+    <section class="section container" style="padding-top:0;">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Customer Stories</span>
+          <h2>Customer Reviews</h2>
+        </div>
+      </div>
+      <div id="homeReviewsStrip" class="reviews-strip-grid"></div>
+
+      <div class="surface-card" style="margin-top: clamp(56px, 7vw, 96px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-3); background: var(--bg-latte);" data-reveal>
+        <div>
+          <span class="eyebrow">First Pour Dispatch</span>
+          <h3 style="font-size:1.6rem; margin-top:4px;">Get small-batch roast alerts & brew recipes.</h3>
+        </div>
+        <form id="homeNewsletterForm" style="display:flex; flex-wrap:wrap; gap:10px; flex:1; max-width:460px;">
+          <label for="homeNewsEmail" class="sr-only">Email address</label>
+          <input id="homeNewsEmail" type="email" required placeholder="yourname@example.com" style="flex:1; min-width:190px; min-height:44px; padding:0 16px; border-radius:var(--radius-pill); border:1px solid var(--border-strong); background:var(--ivory);" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+          <p id="homeNewsletterMsg" style="width:100%; font-size:var(--text-xs); color:var(--offer-green); font-weight:600;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>

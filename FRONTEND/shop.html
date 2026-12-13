@@ -1,0 +1,57 @@
+<!-- Purpose & Role: Editorial Daily Brew catalog listing page with category chips,
+     sorting, desktop offset masonry layout, and mobile horizontal scroll-snap carousel. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Coffees — Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="shop">
+  <div id="appChromeTop"></div>
+  <div class="page-spacer" aria-hidden="true"></div>
+
+  <main class="section container">
+    <div style="margin-bottom: var(--space-4);">
+      <span class="eyebrow">JSON-Driven Catalog</span>
+      <h1 style="margin-top:6px;">Every Daily Brew Coffee</h1>
+      <p style="color:var(--muted-mocha); max-width:56ch; margin-top:8px;">
+        Six small-batch releases across 16-hour cold brew packs, roasted whole beans, and freeze-dried instant blends.
+      </p>
+    </div>
+
+    <div class="shop-filters">
+      <div id="shopCategoryChips" class="chip-row" role="group" aria-label="Filter by coffee category"></div>
+      <div class="shop-sort-wrap">
+        <label for="shopSortSelect" class="shop-sort-label">Sort by</label>
+        <select id="shopSortSelect" class="shop-sort-select">
+          <option value="featured">Featured First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="shopEditorialGrid" class="shop-editorial-grid">
+      <div class="skeleton-card" aria-hidden="true"></div>
+      <div class="skeleton-card" aria-hidden="true"></div>
+      <div class="skeleton-card" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>

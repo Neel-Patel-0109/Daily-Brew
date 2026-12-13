@@ -1,0 +1,10 @@
+# Compatible bounded requirements for both Part B (Brew Buddy AI) and Part A (FastAPI Server)
+# Recommended Python: 3.11 - 3.14 (Part B baseline/LLM works on 3.10+; scikit-learn>=1.8 requires 3.11+)
+groq>=1.0.0,<2.0.0
+scikit-learn>=1.5.0,<2.0.0
+PyYAML>=6.0,<7.0
+python-dotenv>=1.0.0,<2.0.0
+pytest>=8.0.0,<10.0.0
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+pydantic>=2.9.0,<3.0.0

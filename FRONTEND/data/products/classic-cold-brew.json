@@ -1,0 +1,80 @@
+{
+  "id": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew, 200 ml × 6 pack",
+  "shortName": "Classic Cold Brew",
+  "subtitle": "200 ml x 6 pack",
+  "category": "Cold Brew",
+  "packType": "bottle",
+  "accent": "#C8793A",
+  "price": 540,
+  "mrp": 600,
+  "rating": 4.9,
+  "reviewCount": 3,
+  "featured": true,
+  "bestSeller": true,
+  "packColors": {
+    "body": "#4A271B",
+    "label": "#FAF4EB",
+    "cap": "#2B1B17",
+    "accent": "#C8793A"
+  },
+  "tagline": "16-hour slow-steeped Arabica with dark cocoa smoothness and zero added sugar.",
+  "description": "Brewed in chilled filtered water from 100% roasted Arabica beans, Daily Brew Classic Cold Brew delivers balanced chocolate sweetness and a silky finish—ready to pour straight from your refrigerator.",
+  "benefits": [
+    "Slow-steeped 16 hours in cold water for naturally smooth, low-bitterness flavor.",
+    "Zero added sugar, zero dairy, and zero preservatives in every 200 ml glass bottle.",
+    "Chilled grab-and-pour convenience—six bottles ready for busy mornings or iced lattes."
+  ],
+  "ingredients": [
+    "100% Roasted Arabica Coffee",
+    "Triple-Filtered Cold Water",
+    "No Added Sugar"
+  ],
+  "howToServe": [
+    "Keep refrigerated at 2–6°C before and after opening.",
+    "Shake gently and pour straight over ice, or dilute 1:1 with cold water, milk, or oat milk.",
+    "Once opened, finish the bottle within 7 days."
+  ],
+  "faqs": [
+    {
+      "q": "How long does Daily Brew Classic Cold Brew last after opening?",
+      "a": "Keep refrigerated at 2–6°C and finish within 7 days once opened. Unopened chilled bottles keep for 60 days from manufacture."
+    },
+    {
+      "q": "Does Classic Cold Brew contain any added sugar or milk?",
+      "a": "No. It is made strictly from 100% roasted Arabica coffee and filtered water—completely unsweetened and dairy-free."
+    },
+    {
+      "q": "How much caffeine is in one 200 ml bottle?",
+      "a": "One 200 ml bottle contains about 150 mg of caffeine. Dilute half a bottle for a lighter 75 mg serving."
+    },
+    {
+      "q": "Do I need to dilute it before drinking?",
+      "a": "It is ready to drink straight over ice, or you can dilute 1:1 with water or milk to taste."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Aarav M.",
+      "rating": 5,
+      "title": "Smooth without sugar",
+      "text": "Demo review: Silky dark-chocolate notes and zero harsh bite. Saves me 15 minutes every morning.",
+      "isDemo": true
+    },
+    {
+      "author": "Neha K.",
+      "rating": 5,
+      "title": "Best with oat milk",
+      "text": "Demo review: Half a bottle over ice with oat milk makes my favorite 30-second afternoon cup.",
+      "isDemo": true
+    },
+    {
+      "author": "Rohan S.",
+      "rating": 5,
+      "title": "Clean black cold brew",
+      "text": "Demo review: Bold enough to enjoy black over ice without adding syrups.",
+      "isDemo": true
+    }
+  ],
+  "image": "/assets/products/classic-cold-brew.webp"
+}

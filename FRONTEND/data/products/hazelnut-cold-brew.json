@@ -1,0 +1,80 @@
+{
+  "id": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "shortName": "Hazelnut Cold Brew",
+  "subtitle": "200 ml x 6 pack",
+  "category": "Cold Brew",
+  "packType": "bottle",
+  "accent": "#B8862D",
+  "price": 580,
+  "mrp": 650,
+  "rating": 4.8,
+  "reviewCount": 3,
+  "featured": true,
+  "bestSeller": true,
+  "packColors": {
+    "body": "#4D2C1D",
+    "label": "#FAF4EB",
+    "cap": "#3E2723",
+    "accent": "#B8862D"
+  },
+  "tagline": "Toasted hazelnut aroma layered into silky cold-steeped Arabica, unsweetened.",
+  "description": "Crafted for hazelnut coffee lovers who prefer authentic nutty aroma without heavy sugar syrups. Smooth cold-extracted Arabica meets warm roasted-hazelnut essence in six chilled 200 ml bottles.",
+  "benefits": [
+    "Warm roasted-hazelnut fragrance with zero sticky syrups or added cane sugar.",
+    "Naturally dairy-free and vegan—customize with dairy or plant milk if desired.",
+    "Ready-to-pour 200 ml bottles for café-quality iced hazelnut coffee at home."
+  ],
+  "ingredients": [
+    "100% Roasted Arabica Coffee",
+    "Triple-Filtered Cold Water",
+    "Natural-Identical Hazelnut Flavour"
+  ],
+  "howToServe": [
+    "Chill at 2–6°C and shake lightly before pouring.",
+    "Enjoy black over ice or mix 1:1 with chilled milk or almond milk.",
+    "Consume within 7 days of opening."
+  ],
+  "faqs": [
+    {
+      "q": "Is Daily Brew Hazelnut Cold Brew sweetened?",
+      "a": "No. It has zero added sugar—just slow-steeped Arabica coffee, filtered water, and toasted hazelnut flavour."
+    },
+    {
+      "q": "Is it suitable for vegans or dairy-free diets?",
+      "a": "Yes, it is completely dairy-free and vegan until you add dairy milk."
+    },
+    {
+      "q": "How much caffeine does each bottle have?",
+      "a": "Each 200 ml bottle contains roughly 150 mg of caffeine."
+    },
+    {
+      "q": "How should I store the 6-pack?",
+      "a": "Store refrigerated at 2–6°C; finish an opened bottle within 7 days."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Meera D.",
+      "rating": 5,
+      "title": "Aromatic and unsweetened",
+      "text": "Demo review: Rich toasted hazelnut scent without tasting sugary.",
+      "isDemo": true
+    },
+    {
+      "author": "Kabir V.",
+      "rating": 5,
+      "title": "My iced latte staple",
+      "text": "Demo review: Poured over ice with almond milk, it beats café iced hazelnut drinks.",
+      "isDemo": true
+    },
+    {
+      "author": "Ishita P.",
+      "rating": 4,
+      "title": "Balanced roast",
+      "text": "Demo review: Very smooth and convenient 200 ml glass bottles.",
+      "isDemo": true
+    }
+  ],
+  "image": "/assets/products/hazelnut-cold-brew.webp"
+}

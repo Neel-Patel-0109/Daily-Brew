@@ -1,0 +1,80 @@
+{
+  "id": "mocha-cold-brew",
+  "name": "Daily Brew Mocha Cold Brew, 200 ml x 6 pack",
+  "shortName": "Mocha Cold Brew",
+  "subtitle": "200 ml x 6 pack",
+  "category": "Cold Brew",
+  "packType": "bottle",
+  "image": "/assets/products/mocha-cold-brew.webp",
+  "accent": "#8D5236",
+  "price": 590,
+  "mrp": 660,
+  "rating": 4.9,
+  "reviewCount": 3,
+  "featured": true,
+  "bestSeller": false,
+  "packColors": {
+    "body": "#3D2218",
+    "label": "#FAF4EB",
+    "cap": "#2B1B17",
+    "accent": "#8D5236"
+  },
+  "tagline": "16-hour Arabica cold brew layered with rich natural cocoa notes and zero added sugar.",
+  "description": "Slow-steeped Indian Arabica infused with roasted dark cacao extract for a decadent, velvety chocolate finish without syrup calories or preservatives.",
+  "benefits": [
+    "Steeped 16 hours in cold filtered water for round dark-cocoa sweetness without harsh acidity.",
+    "Zero added sugar, zero creamer, and dairy-free in every chilled 200 ml bottle.",
+    "Tastes like an iced cafe mocha when poured over cold milk or oat milk."
+  ],
+  "ingredients": [
+    "100% Roasted Arabica Coffee",
+    "Triple-Filtered Cold Water",
+    "Natural Roasted Cocoa Infusion"
+  ],
+  "howToServe": [
+    "Store chilled at 2-6 C before and after opening.",
+    "Shake well and pour over ice, or pair 1:1 with cold milk for a silky iced mocha.",
+    "Consume within 7 days after breaking the cap seal."
+  ],
+  "faqs": [
+    {
+      "q": "Does Mocha Cold Brew contain chocolate syrup or sugar?",
+      "a": "No. It uses unsweetened natural roasted cocoa notes with zero added sugar or dairy."
+    },
+    {
+      "q": "What is the shelf life of the 6-pack?",
+      "a": "Unopened bottles keep refrigerated for 60 days from manufacture; finish an opened bottle within 7 days."
+    },
+    {
+      "q": "How much caffeine is in each bottle?",
+      "a": "Roughly 150 mg caffeine per 200 ml bottle, comparable to one regular cold brew serving."
+    },
+    {
+      "q": "Can I drink it with almond or soy milk?",
+      "a": "Yes. Its cocoa body pairs especially well with unsweetened oat, almond, or soy milk."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Kavya R.",
+      "rating": 5,
+      "title": "Like dark chocolate over ice",
+      "text": "Demo review: Deep cocoa aroma right when you twist the cap. Zero syrup taste.",
+      "isDemo": true
+    },
+    {
+      "author": "Siddharth P.",
+      "rating": 5,
+      "title": "Afternoon iced mocha fix",
+      "text": "Demo review: Pouring half a bottle over chilled milk beats any café mocha for half the calories.",
+      "isDemo": true
+    },
+    {
+      "author": "Meera D.",
+      "rating": 5,
+      "title": "Smooth & balanced",
+      "text": "Demo review: Not overly sweet, clean Arabica finish.",
+      "isDemo": true
+    }
+  ]
+}

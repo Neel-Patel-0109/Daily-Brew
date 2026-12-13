@@ -1,0 +1,54 @@
+<!-- Purpose & Role: Brand story page describing Daily Brew's small-batch roasting
+     and cold-steep philosophy for Indian Arabica harvests. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Daily Brew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+</head>
+<body data-page="about">
+  <div id="appChromeTop"></div>
+  <div class="page-spacer" aria-hidden="true"></div>
+
+  <main class="section container">
+    <span class="eyebrow">Fictional D2C Coffee Roastery</span>
+    <h1 style="margin-top:6px;">Quiet Craft Over Hype.</h1>
+    <p style="color:var(--muted-mocha); max-width:62ch; margin-top:12px;">
+      Daily Brew was imagined around one simple morning wish: cold brew and everyday coffee that taste as calm and clean as a thoughtful pour-over—without syrups, preservatives, or guesswork.
+    </p>
+
+    <div class="product-sections">
+      <section class="surface-card" data-reveal>
+        <span class="eyebrow">Single-Origin Focus</span>
+        <h2 style="font-size:1.5rem; margin:6px 0 8px;">100% Indian Arabica</h2>
+        <p style="font-size:var(--text-sm); color:var(--muted-mocha);">
+          Shade-grown harvests from Chikmagalur and Coorg roasted to caramel and dark-cocoa sweetness, never masked by artificial sweeteners.
+        </p>
+      </section>
+      <section class="surface-card" data-reveal>
+        <span class="eyebrow">Architecture Note</span>
+        <h2 style="font-size:1.5rem; margin:6px 0 8px;">Built With Brew Buddy AI</h2>
+        <p style="font-size:var(--text-sm); color:var(--muted-mocha);">
+          This storefront connects directly to Daily Brew's Part B TF-IDF + caching chatbot via FastAPI so visitors can inspect real token savings live.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <div id="appChromeBottom"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="/static/js/render.js"></script>
+  <script defer src="/static/js/motion.js"></script>
+</body>
+</html>
