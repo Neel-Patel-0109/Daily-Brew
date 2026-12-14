@@ -29,9 +29,7 @@ function injectSharedChrome(pageName) {
             <span data-banner-text></span>
             <span class="offer-banner__code" data-banner-code hidden></span>
           </div>
-          <button type="button" class="offer-banner__close" data-banner-close aria-label="Dismiss offer banner">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
+          <span class="offer-banner__timer" data-banner-timer aria-live="off"></span>
         </div>
       </div>
 
@@ -191,10 +189,6 @@ function injectSharedChrome(pageName) {
             <div>
               <strong style="display:block; font-size:0.95rem;">Brew Buddy</strong>
               <span style="font-size:0.72rem; opacity:0.8;">Daily Brew AI Barista</span>
-            </div>
-            <div class="chat-mode-toggle" role="group" aria-label="Chatbot Engine Mode">
-              <button type="button" data-mode="improved" class="is-active" aria-pressed="true">Improved</button>
-              <button type="button" data-mode="baseline" aria-pressed="false">Baseline</button>
             </div>
             <div style="display:flex; align-items:center; gap:4px;">
               <button type="button" id="chatExpandBtn" class="icon-btn" style="min-width:34px; min-height:34px; color:var(--bg-cream);" aria-label="Expand chat window" aria-pressed="false" title="Expand / Minimize">

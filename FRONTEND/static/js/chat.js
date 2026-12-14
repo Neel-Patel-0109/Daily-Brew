@@ -7,7 +7,7 @@
 
 import { escapeHtml } from "./packs.js";
 
-let currentMode = "improved";
+const CHAT_MODE = "improved";
 let isSending = false;
 
 function formatInlineMarkdown(escapedLine) {
@@ -131,7 +131,7 @@ async function sendChatMessage(messageText) {
       body: JSON.stringify({
         message: cleanMsg,
         market: "in",
-        mode: currentMode,
+        mode: CHAT_MODE,
       }),
     });
 
@@ -188,7 +188,6 @@ export function initChat() {
   const closeBtn = document.getElementById("chatCloseBtn");
   const form = document.getElementById("chatForm");
   const inputEl = document.getElementById("chatInput");
-  const modeBtns = document.querySelectorAll(".chat-mode-toggle button[data-mode]");
   const messagesBox = document.getElementById("chatMessages");
 
   if (!fab || !panel) return;
@@ -217,17 +216,6 @@ export function initChat() {
   if (closeBtn) {
     closeBtn.addEventListener("click", () => setOpen(false));
   }
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentMode = btn.getAttribute("data-mode") || "improved";
-      modeBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-    });
-  });
 
   if (form && inputEl) {
     form.addEventListener("submit", (e) => {

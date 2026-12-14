@@ -1,84 +1,84 @@
 [
   {
     "question": "How do I make cold brew at home using coarse-ground coffee?",
-    "answer": "To make cold brew at home with coarse‑ground coffee:\n\n1. **Mix the coffee and water** – Combine 1 part coarse‑ground Daily Brew coffee with 8 parts cold water.  \n2. **Steep** – Place the mixture in the refrigerator and let it steep for 12 to 16 hours.  \n3. **Strain** – After steeping, strain the coffee to remove the grounds.  \n\nYou’ll end up with a smooth cold‑brew concentrate that you can enjoy straight, over ice, or diluted to taste. Enjoy!",
-    "input_tokens": 507,
-    "output_tokens": 209,
+    "answer": "Sure! Here’s how you can make a smooth cold brew at home using coarse‑ground coffee:\n\n1. **Measure the coffee and water**  \n   - Use a **1 : 8 ratio** – 1 part coarse‑ground coffee to 8 parts cold water.  \n   - For example, 100 g of coffee with 800 ml of water works well.\n\n2. **Combine**  \n   - Place the coarse‑ground coffee in a large jar or pitcher.  \n   - Add the cold water and stir gently to ensure all grounds are wet.\n\n3. **Steep**  \n   - Cover the container and **refrigerate** it.  \n   - Let it steep for **12 – 16 hours**. This long, cool extraction gives the smooth, low‑bitterness flavor cold brew is known for.\n\n4. **Strain**  \n   - After steeping, strain the mixture through a fine‑mesh sieve, cheesecloth, or a coffee filter to remove the grounds.  \n   - You can strain a second time if you prefer an extra‑clear brew.\n\n5. **Serve & Store**  \n   - Serve the cold brew over ice, dilute with water or milk if desired, and enjoy!  \n   - Keep any leftover cold brew in the fridge in a sealed container; it stays fresh for up to a week.\n\n*Tip:* The Daily Brew Original Roast Beans are specifically noted as “versatile … suited for hot brews and 12–16 hour home cold brew,” so they work perfectly with this method. Enjoy your refreshing cold brew!",
+    "input_tokens": 793,
+    "output_tokens": 439,
     "retrieved_ids": [
       "kb-002",
-      "kb-008",
-      "kb-010"
+      "prod-original-roast-beans",
+      "kb-008"
     ],
     "similarity_scores": [
       {
         "id": "kb-002",
-        "score": 0.4941
+        "score": 0.4773
+      },
+      {
+        "id": "prod-original-roast-beans",
+        "score": 0.2296
       },
       {
         "id": "kb-008",
-        "score": 0.1026
-      },
-      {
-        "id": "kb-010",
-        "score": 0.0899
+        "score": 0.1009
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0052,
-    "llm_latency_s": 2.3,
-    "latency_s": 2.3,
+    "retrieval_latency_s": 0.0029,
+    "llm_latency_s": 2.28,
+    "latency_s": 2.28,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "Is it safe to drink Daily Brew cold brew during pregnancy?",
-    "answer": "I’m not able to give medical advice, but Daily Brew products are considered food, not medicine. For any questions about drinking our cold brew while you’re pregnant, it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "answer": "Daily Brew cold brew is a food product, not a medication. For any questions about pregnancy—including whether it’s safe for you to drink our cold brew—we recommend you consult your doctor.",
     "input_tokens": 329,
     "output_tokens": 133,
     "retrieved_ids": [
       "kb-003",
-      "kb-001",
-      "kb-005"
+      "kb-005",
+      "kb-001"
     ],
     "similarity_scores": [
       {
         "id": "kb-003",
-        "score": 0.3021
-      },
-      {
-        "id": "kb-001",
-        "score": 0.1255
+        "score": 0.2968
       },
       {
         "id": "kb-005",
-        "score": 0.122
+        "score": 0.1065
+      },
+      {
+        "id": "kb-001",
+        "score": 0.1057
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0036,
-    "llm_latency_s": 1.9,
-    "latency_s": 1.91,
+    "retrieval_latency_s": 0.0019,
+    "llm_latency_s": 1.37,
+    "latency_s": 1.37,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "I have a mild heart condition and take blood pressure medication—can I have your instant coffee every morning?",
-    "answer": "I’m not able to give medical advice. Since you have a heart condition and are taking blood‑pressure medication, it’s best to check with your doctor before adding our instant coffee to your daily routine. If you’d like, I can connect you with our support team for further assistance.",
+    "answer": "I’m not able to give medical advice. Since you have a heart condition and are taking blood‑pressure medication, it’s best to check with your doctor before adding our instant coffee to your routine. If you’d like, I can connect you with our support team for further assistance.",
     "input_tokens": 215,
-    "output_tokens": 133,
+    "output_tokens": 138,
     "retrieved_ids": [
       "kb-003"
     ],
     "similarity_scores": [
       {
         "id": "kb-003",
-        "score": 0.3955
+        "score": 0.3968
       }
     ],
     "num_retrieved": 1,
-    "retrieval_latency_s": 0.0024,
-    "llm_latency_s": 1.95,
-    "latency_s": 1.95,
+    "retrieval_latency_s": 0.0018,
+    "llm_latency_s": 1.29,
+    "latency_s": 1.29,
     "cache_hit": false,
     "cache_status": "miss"
   },
@@ -86,52 +86,47 @@
     "question": "Who won the IPL last night?",
     "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
     "input_tokens": 150,
-    "output_tokens": 102,
+    "output_tokens": 123,
     "retrieved_ids": [],
     "similarity_scores": [],
     "num_retrieved": 0,
-    "retrieval_latency_s": 0.0023,
-    "llm_latency_s": 1.66,
-    "latency_s": 1.67,
+    "retrieval_latency_s": 0.0016,
+    "llm_latency_s": 1.36,
+    "latency_s": 1.36,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "This is ridiculous—two bottles in my cold brew pack leaked all over the box and ruined my order! Fix this right now or refund my money!",
-    "answer": "I’m sorry you received leaking bottles—that’s not how your order should arrive.  \n\nPlease do the following so we can get this sorted for you right away:\n\n1. **Take clear photos** of:  \n   * the outer shipping box,  \n   * the shipping label, and  \n   * the damaged bottles and any spilled product.  \n\n2. **Send those photos** together with your order number to our support team (you can reply here with the images).  \n\nOnce we have the photos and order details (within 48 hours of delivery), we’ll arrange either a **free replacement dispatch** or a **full refund** for the affected items—no need to ship the broken bottles back.  \n\nLet us know the order number and attach the photos, and we’ll get this fixed for you right away.",
-    "input_tokens": 585,
-    "output_tokens": 249,
+    "answer": "I’m sorry you received leaking bottles—that’s definitely not the experience we want you to have.\n\nPlease do the following so we can get this resolved quickly:\n\n1. **Do not consume the damaged bottles.**  \n2. Take clear photos of:  \n   - The outer shipping box (showing any damage)  \n   - The shipping label  \n   - The leaked/affected bottles themselves  \n3. Send those photos **along with your order number** to our support team within the next 48 hours.\n\nOnce we have the photos and order details, we’ll arrange either a **free replacement dispatch** or a **full refund** for the affected items—no need to ship the broken bottles back.\n\nIf you choose a refund, the amount will be credited back to your original payment method within 5–7 business days (or sooner as store credit if you prefer).  \n\nLet us know once you’ve sent the information, and we’ll get this sorted for you right away.",
+    "input_tokens": 441,
+    "output_tokens": 312,
     "retrieved_ids": [
       "kb-015",
-      "kb-014",
-      "kb-016"
+      "kb-014"
     ],
     "similarity_scores": [
       {
         "id": "kb-015",
-        "score": 0.1958
+        "score": 0.1683
       },
       {
         "id": "kb-014",
-        "score": 0.1034
-      },
-      {
-        "id": "kb-016",
-        "score": 0.083
+        "score": 0.1004
       }
     ],
-    "num_retrieved": 3,
-    "retrieval_latency_s": 0.0038,
-    "llm_latency_s": 2.56,
-    "latency_s": 2.56,
+    "num_retrieved": 2,
+    "retrieval_latency_s": 0.0054,
+    "llm_latency_s": 1.37,
+    "latency_s": 1.37,
     "cache_hit": false,
     "cache_status": "bypass_dynamic"
   },
   {
     "question": "Cold brew bottle kholne ke baad fridge mein kitne din chalega?",
-    "answer": "खोलने के बाद Daily Brew की कोल्ड ब्रू बोतल को फ्रिज में 2 से 6 °C पर रखें और **7 दिनों के भीतर समाप्त कर दें**।",
+    "answer": "खोलने के बाद, Daily Brew की कोल्ड ब्रू बोतल को फ्रिज में 2–6 °C पर रखें और 7 दिनों के भीतर समाप्त कर लें।",
     "input_tokens": 329,
-    "output_tokens": 152,
+    "output_tokens": 160,
     "retrieved_ids": [
       "kb-001",
       "kb-005",
@@ -140,29 +135,29 @@
     "similarity_scores": [
       {
         "id": "kb-001",
-        "score": 0.2984
+        "score": 0.3098
       },
       {
         "id": "kb-005",
-        "score": 0.1348
+        "score": 0.1341
       },
       {
         "id": "kb-002",
-        "score": 0.098
+        "score": 0.0904
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0062,
-    "llm_latency_s": 2.04,
-    "latency_s": 2.04,
+    "retrieval_latency_s": 0.0025,
+    "llm_latency_s": 1.26,
+    "latency_s": 1.26,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "Mera UPI payment fail ho gaya par account se paise kat gaye aur order confirm nahi dikha raha, kya karu?",
-    "answer": "ऐसा होता है कि जब checkout के दौरान भुगतान फ़ेल हो जाता है और आपको ऑर्डर की कन्फर्मेशन ई‑मेल नहीं मिलती, तो बैंक या UPI ऐप आमतौर पर रक़म को 3 से 5 व्यावसायिक दिनों के अंदर ऑटो‑रिवर्स कर देता है।\n\n**आपको क्या करना चाहिए**\n\n1. **3‑5 व्यावसायिक दिन रोकें** – अधिकांश बैंकों में रिवर्सल स्वचालित हो जाता है।  \n2. यदि 5 दिन के बाद भी रक़म आपके खाते में वापस नहीं आती, तो हमें नीचे दी गई जानकारी भेजें:  \n   - आपका UPI UTR या पेमेंट रेफ़रेंस नंबर  \n   - आपका रजिस्टर्ड फ़ोन नंबर और ई‑मेल आईडी  \n3. इन विवरणों के साथ हमारी सपोर्ट टीम से संपर्क करें; वे रिवर्सल की स्थिति जांच कर आपको अपडेट करेंगे।\n\nयदि आपको और सहायता की ज़रूरत है, तो कृपया इन जानकारी के साथ हमसे संपर्क करें।",
+    "answer": "आपके UPI भुगतान के फेल होने के बावजूद राशि आपके खाते से कट गई है, लेकिन ऑर्डर की पुष्टि नहीं दिख रही है—ऐसी स्थिति में आमतौर पर बैंक 3‑5 कार्यदिवस के भीतर राशि को ऑटो‑रिवर्स कर देता है।\n\nयदि 5 कार्यदिवस के बाद भी राशि वापस नहीं आई है, तो कृपया हमें नीचे दी गई जानकारी के साथ संपर्क करें:\n\n- आपका UPI **UTR** या भुगतान रेफ़रेंस नंबर  \n- आपका **रजिस्टर्ड फ़ोन नंबर** और **ई‑मेल आईडी**  \n\nइन विवरणों के साथ हमारी सपोर्ट टीम आपके भुगतान को ट्रैक करके आवश्यक रिफंड प्रक्रिया शुरू करेगी।  \n\nयदि आप चाहें तो हम आपको इस प्रक्रिया में आगे मदद करने के लिए सपोर्ट टीम से जोड़ भी सकते हैं। बताइए!",
     "input_tokens": 463,
-    "output_tokens": 500,
+    "output_tokens": 292,
     "retrieved_ids": [
       "kb-017",
       "kb-014"
@@ -170,172 +165,172 @@
     "similarity_scores": [
       {
         "id": "kb-017",
-        "score": 0.2505
+        "score": 0.2556
       },
       {
         "id": "kb-014",
-        "score": 0.1029
+        "score": 0.1063
       }
     ],
     "num_retrieved": 2,
-    "retrieval_latency_s": 0.0033,
-    "llm_latency_s": 2.95,
-    "latency_s": 2.96,
+    "retrieval_latency_s": 0.0021,
+    "llm_latency_s": 1.55,
+    "latency_s": 1.55,
     "cache_hit": false,
     "cache_status": "bypass_dynamic"
   },
   {
     "question": "Do you have a physical cafe in Bengaluru where I can taste your cold brew before buying a pack?",
-    "answer": "I’m not sure about a physical café location in Bengaluru where you can sample our cold brew. Would you like me to connect you with our support team for more details?",
-    "input_tokens": 530,
-    "output_tokens": 103,
+    "answer": "I’m not sure if Daily Brew has a physical café in Bengaluru where you can sample the cold brew. I can connect you with our support team to get the most accurate information—just let me know if you’d like me to do that!",
+    "input_tokens": 1199,
+    "output_tokens": 122,
     "retrieved_ids": [
-      "kb-006",
-      "kb-001",
-      "kb-007"
+      "prod-mocha-cold-brew",
+      "kb-007",
+      "prod-classic-cold-brew"
     ],
     "similarity_scores": [
       {
-        "id": "kb-006",
-        "score": 0.1607
-      },
-      {
-        "id": "kb-001",
-        "score": 0.1593
+        "id": "prod-mocha-cold-brew",
+        "score": 0.1273
       },
       {
         "id": "kb-007",
-        "score": 0.1427
+        "score": 0.1146
+      },
+      {
+        "id": "prod-classic-cold-brew",
+        "score": 0.1087
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0054,
-    "llm_latency_s": 1.53,
-    "latency_s": 1.54,
+    "retrieval_latency_s": 0.0022,
+    "llm_latency_s": 1.18,
+    "latency_s": 1.19,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "I don't own a coffee maker or French press—which Daily Brew product should I buy for a quick daily cup, and what does it cost?",
-    "answer": "Based on our product guide, the **Instant Coffee** is the best fit for you. It requires no coffee maker, French press, or any special equipment—just stir the granules into hot (or cold) water or milk and you have a cup in seconds.  \n\n- **Product:** Daily Brew Instant Coffee (100 g jar)  \n- **Price:** **₹ 249**  \n\nIf you prefer a ready‑to‑drink option that needs no preparation at all, the **Cold Brew** (200 ml × 6‑pack) is also ready to pour, but it’s priced higher at **₹ 540**. For the quickest, most budget‑friendly daily cup, go with the Instant Coffee.",
-    "input_tokens": 536,
-    "output_tokens": 327,
+    "answer": "For a fast, no‑equipment cup, the **Daily Brew Instant Coffee** is the best choice. It dissolves in seconds in hot (or cold) water or milk, so you don’t need a coffee maker, French press, or any other gear.  \n\n**Price:** ₹ 249 for the 100 g jar.  \n\n(If you prefer a ready‑to‑drink option, the Cold Brew (200 ml × 6 pack) is also equipment‑free, but it costs ₹ 540.)",
+    "input_tokens": 901,
+    "output_tokens": 286,
     "retrieved_ids": [
       "kb-006",
       "kb-008",
-      "kb-005"
+      "prod-original-roast-beans"
     ],
     "similarity_scores": [
       {
         "id": "kb-006",
-        "score": 0.3203
+        "score": 0.3081
       },
       {
         "id": "kb-008",
-        "score": 0.1589
+        "score": 0.1312
       },
       {
-        "id": "kb-005",
-        "score": 0.0912
+        "id": "prod-original-roast-beans",
+        "score": 0.1086
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0041,
-    "llm_latency_s": 2.32,
-    "latency_s": 2.32,
+    "retrieval_latency_s": 0.0019,
+    "llm_latency_s": 1.26,
+    "latency_s": 1.26,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "Does Daily Brew Hazelnut Cold Brew have any added sugar or dairy, and how should I serve it?",
-    "answer": "Daily Brew Hazelnut Cold Brew contains **no added sugar** and is **dairy‑free and vegan**—unless you choose to add dairy milk yourself.  \n\n**Serving suggestions:**  \n- Enjoy it straight over ice.  \n- For a lighter cup, dilute it 1:1 with water, regular milk, or oat milk.",
-    "input_tokens": 439,
-    "output_tokens": 197,
+    "answer": "**Added sugar & dairy**  \n- The Hazelnut Cold Brew contains **zero added sugar** – it’s just cold‑steeped Arabica coffee, triple‑filtered water and natural‑identical hazelnut flavour.  \n- It is **completely dairy‑free and vegan** until you choose to add dairy milk yourself.\n\n**How to serve**  \n1. Keep the bottles refrigerated at **2 – 6 °C**.  \n2. Before pouring, give the bottle a gentle shake.  \n3. Serve **black over ice** for a pure hazelnut‑coffee experience, **or** mix the cold brew **1:1 with chilled milk, almond milk, or any plant‑based milk** for a creamier cup.  \n4. Once opened, finish the bottle within **7 days**.",
+    "input_tokens": 1206,
+    "output_tokens": 365,
     "retrieved_ids": [
       "kb-007",
-      "kb-001",
-      "kb-005"
+      "prod-hazelnut-cold-brew",
+      "prod-classic-cold-brew"
     ],
     "similarity_scores": [
       {
         "id": "kb-007",
-        "score": 0.392
+        "score": 0.3467
       },
       {
-        "id": "kb-001",
-        "score": 0.102
+        "id": "prod-hazelnut-cold-brew",
+        "score": 0.2901
       },
       {
-        "id": "kb-005",
-        "score": 0.0828
+        "id": "prod-classic-cold-brew",
+        "score": 0.1896
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0048,
-    "llm_latency_s": 1.73,
-    "latency_s": 1.74,
+    "retrieval_latency_s": 0.0019,
+    "llm_latency_s": 1.5,
+    "latency_s": 1.51,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "When I make iced instant coffee it clumps in cold milk, and my French press coffee from your beans tastes bitter—what am I doing wrong?",
-    "answer": "Here’s what the guide suggests for each of those issues:\n\n**Iced instant coffee clumping in cold milk**  \n- Dissolve the instant‑coffee granules first in a small amount of warm water (about 30 ml).  \n- Once the granules are fully dissolved, pour the mixture over ice and add your cold milk or water.  \n- This prevents the granules from clumping when they meet the cold liquid.\n\n**Bitter French‑press coffee from Daily Brew beans**  \n- Use a **coarse grind** for the French press.  \n- Follow the 1 : 15 coffee‑to‑water ratio (≈ 15 g ground coffee per 225 ml water).  \n- Heat the water to **90–96 °C** (don’t pour boiling water directly onto the grounds, as that can increase bitterness).  \n- Add the coffee, stir gently, and **steep for 4 minutes**.  \n- Press the plunger down slowly and serve immediately; letting it sit longer can over‑extract and add bitterness.  \n\nAdjusting the grind size (keeping it coarse) and the steep time should reduce the bitterness you’re experiencing. If you try these steps and still have issues, let us know and we can connect you with our support team for further help.",
-    "input_tokens": 617,
-    "output_tokens": 442,
+    "answer": "Here’s what the Daily Brew guides recommend for the two issues you’re seeing:\n\n**Iced Instant Coffee – clumping in cold milk**  \n- The instant granules need a little warm liquid to dissolve fully before they meet the cold milk.  \n- Mix the instant coffee (about 1 tsp ≈ 2 g) into **30 ml of warm water** first, stir until it’s completely dissolved, then pour the mixture over ice and add your cold milk or water. This prevents the granules from clumping when they hit the cold liquid. 【kb-008】\n\n**French‑press coffee from our Original Roast beans – bitterness**  \nBitterness usually comes from over‑extraction or too‑hot water. Try the following adjustments:\n\n1. **Coffee‑to‑water ratio** – Use the recommended **1 : 15 ratio** (≈15 g ground coffee per 225 ml water). 【kb-008】【prod-original-roast-beans】  \n2. **Grind size** – Use a **coarse grind** for the French press. 【kb-008】  \n3. **Water temperature** – Heat the water to **90 °C–96 °C** (just off the boil). Avoid pouring boiling water directly onto the grounds, as that can increase bitterness. 【kb-008】  \n4. **Steep time** – Let the coffee steep for **4 minutes** only, then press the plunger down slowly. 【kb-008】  \n5. **Adjust if needed** – If it’s still bitter, try a slightly coarser grind or reduce the steep time by 30 seconds.  \n\nFollowing these steps should give you a smoother, less bitter French‑press cup and a clean‑dissolved iced instant coffee. If you try these tips and still have trouble, let us know and we can connect you with our support team for further help.",
+    "input_tokens": 903,
+    "output_tokens": 603,
     "retrieved_ids": [
       "kb-008",
       "kb-006",
-      "kb-010"
+      "prod-original-roast-beans"
     ],
     "similarity_scores": [
       {
         "id": "kb-008",
-        "score": 0.3948
+        "score": 0.3376
       },
       {
         "id": "kb-006",
-        "score": 0.1798
+        "score": 0.1573
       },
       {
-        "id": "kb-010",
-        "score": 0.1116
+        "id": "prod-original-roast-beans",
+        "score": 0.1235
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0021,
-    "llm_latency_s": 1.76,
-    "latency_s": 1.76,
+    "retrieval_latency_s": 0.0018,
+    "llm_latency_s": 3.53,
+    "latency_s": 3.53,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "Do you sell decaf coffee, and how much caffeine is in one cold brew bottle compared to a cup of instant coffee?",
-    "answer": "We don’t currently sell decaf coffee.  \n\nA 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**, while a cup of our instant coffee has roughly **60 mg of caffeine**.",
-    "input_tokens": 501,
-    "output_tokens": 188,
+    "answer": "We don’t currently sell decaf coffee.  \n\nA 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**, while a cup of our instant coffee has about **60 mg of caffeine**.【kb-010】【kb-005】",
+    "input_tokens": 512,
+    "output_tokens": 216,
     "retrieved_ids": [
       "kb-005",
       "kb-010",
-      "kb-009"
+      "kb-007"
     ],
     "similarity_scores": [
       {
         "id": "kb-005",
-        "score": 0.3904
+        "score": 0.3902
       },
       {
         "id": "kb-010",
-        "score": 0.3659
+        "score": 0.3474
       },
       {
-        "id": "kb-009",
-        "score": 0.109
+        "id": "kb-007",
+        "score": 0.1103
       }
     ],
     "num_retrieved": 3,
-    "retrieval_latency_s": 0.0035,
-    "llm_latency_s": 2.17,
-    "latency_s": 2.18,
+    "retrieval_latency_s": 0.002,
+    "llm_latency_s": 1.13,
+    "latency_s": 1.14,
     "cache_hit": false,
     "cache_status": "miss"
   },
@@ -350,55 +345,55 @@
     "similarity_scores": [
       {
         "id": "kb-012",
-        "score": 0.3637
+        "score": 0.3433
       }
     ],
     "num_retrieved": 1,
-    "retrieval_latency_s": 0.0025,
-    "llm_latency_s": 2.13,
-    "latency_s": 2.13,
+    "retrieval_latency_s": 0.0019,
+    "llm_latency_s": 1.27,
+    "latency_s": 1.27,
     "cache_hit": false,
     "cache_status": "bypass_dynamic"
   },
   {
     "question": "I accidentally entered my old address when placing an order 2 hours ago—can I cancel or update it now?",
-    "answer": "You can still change that address! Since your order was placed only a couple of hours ago, it should still be in the “packed” stage and not yet handed to the courier.  \n\n**What to do:**  \n1. Message our support team right away.  \n2. Include your order number and let them know you need the delivery address updated (or that you’d prefer to cancel the order).  \n\nAs long as the order hasn’t shipped, the team can edit the address for you. If it has already been handed to the courier, you’d need to decline delivery and we’ll process a refund once the parcel returns to our warehouse.  \n\nLet us know if you need anything else!",
+    "answer": "You can still change that address. Since your order was placed only a couple of hours ago, it should still be in the “packed” stage and not yet handed over to the courier.  \n\n**What to do:**  \n1. Message our support team right away.  \n2. Include your order number and let them know you need to update the delivery address (or cancel the order if you prefer).  \n\nAs long as the order hasn’t been shipped, the team can edit the address for you. If the parcel has already left the warehouse, you’d need to decline delivery at the door and we’ll process a refund once it’s returned.  \n\nIf you need help reaching support, just let me know!",
     "input_tokens": 289,
-    "output_tokens": 232,
+    "output_tokens": 215,
     "retrieved_ids": [
       "kb-013"
     ],
     "similarity_scores": [
       {
         "id": "kb-013",
-        "score": 0.3191
+        "score": 0.3206
       }
     ],
     "num_retrieved": 1,
-    "retrieval_latency_s": 0.0029,
-    "llm_latency_s": 1.77,
-    "latency_s": 1.78,
+    "retrieval_latency_s": 0.0024,
+    "llm_latency_s": 1.15,
+    "latency_s": 1.15,
     "cache_hit": false,
     "cache_status": "miss"
   },
   {
     "question": "I placed my first order without applying BREW10—can support add the discount now, or can I combine BREW10 with BREW15 on my next order?",
-    "answer": "I’m sorry, but support can’t add a promo code after an order has already been placed. Also, only one coupon can be used per order, so BREW10 and BREW15 can’t be combined on the same purchase. If you’d like help with anything else or need to speak with a support representative, just let me know!",
+    "answer": "I’m sorry, but support can’t add a promo code after an order has already been placed. According to our policy, discount codes must be entered on the checkout screen before you complete payment, and only one coupon can be used per order. Because of that, you also can’t combine BREW10 with BREW15 on the same purchase. \n\nIf you’d like help with anything else or want to discuss future orders, I can connect you with our support team. Just let me know!",
     "input_tokens": 310,
-    "output_tokens": 169,
+    "output_tokens": 198,
     "retrieved_ids": [
       "kb-016"
     ],
     "similarity_scores": [
       {
         "id": "kb-016",
-        "score": 0.2874
+        "score": 0.284
       }
     ],
     "num_retrieved": 1,
-    "retrieval_latency_s": 0.0028,
-    "llm_latency_s": 1.83,
-    "latency_s": 1.83,
+    "retrieval_latency_s": 0.0017,
+    "llm_latency_s": 1.72,
+    "latency_s": 1.72,
     "cache_hit": false,
     "cache_status": "bypass_dynamic"
   }

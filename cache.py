@@ -56,7 +56,12 @@ _DYNAMIC_PATTERNS = (
     r"\bright now\b",
     r"\btoday\b",
     r"\bcurrent offer\b",
+    r"\boffers?\s+(?:are\s+)?currently\b",
+    r"\bcurrently\s+available\b",
+    r"\bavailable\s+offers?\b",
     r"\bflash\b",
+    r"\braise a complaint\b",
+    r"\bcomplaint\b",
     r"\bdb\d+\b",
 )
 _DYNAMIC_REGEX = re.compile("|".join(_DYNAMIC_PATTERNS), re.IGNORECASE)

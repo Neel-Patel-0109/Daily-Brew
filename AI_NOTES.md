@@ -1,42 +1,46 @@
 # AI_NOTES.md — Engineering Review, Caught AI Mistakes & Independent Decisions
 
-This note documents real issues introduced by AI assistance during development of **Daily Brew** (Part B + Part A + FastAPI integration), how each was caught and resolved, plus independent architectural decisions made against AI suggestions.
+This note documents real issues introduced by AI assistance during development of **Daily Brew** (Part B + Part A + FastAPI integration), how each was caught and resolved, plus an independent architectural decision made against the AI's suggestion.
 
 ---
 
 ## 1. Three AI Mistakes Caught and Fixed
 
-### Mistake 1: Stacked Auth Forms & Stale Future Offer Date (`auth.html`, `offer.json`)
+### Mistake 1: Stacked Auth Forms, Stale Offer Window & Drift-Prone Banner Logic (`auth.html`, `offer.json`, `banner.js`)
 - **What the AI got wrong:**
-  1. In `FRONTEND/auth.html`, the AI added inline `style="display:flex"` onto `#signUpPane`, which overrode the browser's `[hidden]` attribute (`display: none`) and caused both **Sign In** and **Sign Up** forms to stack vertically on top of each other, overflowing an `800px` laptop screen.
-  2. In `FRONTEND/data/config/offer.json`, the AI set `startDate` to `2026-12-01T00:00:00+05:30` matching a simulated harness timestamp—which caused the offer banner to hide completely on real local machine clocks earlier than December 2026.
-  3. On `auth.html`, floating labels inside empty fields and browser autocomplete looked like prefilled values before typing.
-- **How it was caught:** Live visual inspection across `1280×800` desktop and local browser checks (`BREW15` banner missing on load, Sign Up visible beneath Sign In).
-- **How it was fixed:** Added global `[hidden] { display: none !important; }` in `base.css`, rebuilt the Auth UI with a fixed-height horizontal sliding track (`translateX(-50%)`) and clean top-labeled un-prefilled inputs (`autocomplete="off"`, form `.reset()`), hid the footer cleanly on `/auth`, and updated `offer.json` dates (`2025-01-01` → `2027-01-31` `+05:30`) while keeping `?today=YYYY-MM-DD` date hiding verified.
+  1. In `FRONTEND/auth.html`, the AI added inline `style="display:flex"` onto `#signUpPane`, overriding HTML `[hidden]` (`display: none`) and causing **Sign In** and **Sign Up** to stack vertically and overflow an `800px` viewport.
+  2. In `FRONTEND/data/config/offer.json`, the AI initially hardcoded a simulated future `startDate` (`2026-12-01+05:30`) that hid the promotional banner on current local clocks, and kept a manual dismiss `×` button instead of a live countdown synchronized to `endDate`.
+- **How it was caught:** Live visual inspection at `1280×800` and browser testing across local machine clocks and page reloads.
+- **How it was fixed:** Added `[hidden] { display: none !important; }` in `base.css`, rebuilt the auth card with a horizontal sliding track (`translateX(-50%)`) and clean blank fields (`autocomplete="off"`), removed the banner `×` button in `render.js`, configured `offer.json` for `2025-01-01T00:00:00+05:30` → `2026-12-26T23:59:59+05:30` (`12`-day remaining window), and computed `endMs - currentTimeMs` every second in `banner.js` so the `DDd HHh MMm SSs` timer never drifts across page reloads and auto-hides cleanly when reaching `0` (verified via `?today=` and `?now=` overrides).
 
-### Mistake 2: Hero Wave Right-Edge Notch, Pin Collision & Marquee Seam (`base.css`, `pages.css`, `motion.js`)
+### Mistake 2: Hero Wave Notch, Pin Collision, Marquee Seam & Mismatched Chat Alignment (`base.css`, `pages.css`, `components.css`, `motion.js`)
 - **What the AI got wrong:**
-  1. The AI applied `svg { max-width: 100%; }` globally in `base.css` while translating `.wave-divider svg` horizontally (`-6%`)—forcing a visible brown rectangular cutout along the right viewport edge.
-  2. Combining `html { scroll-behavior: smooth; }` with `Lenis`, `body { overflow-x: hidden; }`, and GSAP `ScrollTrigger.create({ pin: true })` caused `#brewStoryBand` to pin at `top: 72px` right underneath the `129px` fixed header+banner and cut off Stage 04 off the bottom of an `800px` screen.
-  3. `#marqueeTrack` had `gap: 32px` between 2 spans while animating `xPercent: -50`, creating a spacing jump after `"CHILLED DELIVERY •"`.
-- **How it was caught:** Live DOM bounding-box and scroll testing at `1280×800` and `375×812`.
-- **How it was fixed:** Replaced `overflow-x: hidden` with `overflow-x: clip`, removed conflicting native `scroll-behavior: smooth`, replaced the GSAP pin lock with native CSS `position: sticky` on `.brew-morph-stage`, built a `200%` `max-width: none` 2-cycle SVG wave, and switched `#marqueeTrack` to 4 uniformly padded spans with `gap: 0`.
+  1. Applying `svg { max-width: 100%; }` globally in `base.css` while shifting `.wave-divider svg` horizontally created a visible cutout along the right viewport edge.
+  2. Combining `html { scroll-behavior: smooth; }`, `Lenis`, `body { overflow-x: hidden; }`, and GSAP `ScrollTrigger.create({ pin: true })` caused `#brewStoryBand` to collide under the fixed header and clip Stage 04 off the bottom of the screen.
+  3. `#marqueeTrack` had `gap: 32px` on a `-50%` loop, leaving a visual jump every cycle.
+  4. When moving the floating Brew Buddy launcher to the right corner, moving `.chat-fab` independently left `#chatPanel` opening on the opposite (left) side, and initial customer UI exposed internal `Baseline` / `Improved` switching controls.
+- **How it was caught:** Live headless Chrome bounding-box checks and screenshot reviews at `1280×800` desktop and `375×812` mobile.
+- **How it was fixed:** Switched to `overflow-x: clip`, replaced GSAP pinning with native CSS `position: sticky`, built a `200%` 2-cycle SVG wave and 4-span seamless marquee, aligned `.chat-anchor` to `right: var(--space-2)` / `right: var(--space-3)` with `align-items: flex-end` so `#chatPanel` opens flush above `#chatFab`, and removed customer-facing `Baseline`/`Improved` controls in `render.js` and `chat.js` so storefront chat runs strictly in `Improved` mode.
 
-### Mistake 3: Unformatted Markdown Asterisks in Chat, Missing Dependencies & Honest Quality Catch (`chat.js`, `requirements.txt`, `optimized.py`)
+### Mistake 3: Missing Server Dependencies, Unformatted Markdown, Stale Catalog/Order Context & Honest Grading (`requirements.txt`, `chat.js`, `optimized.py`, `eval/manual_scores.md`)
 - **What the AI got wrong:**
-  1. Early `requirements.txt` omitted `fastapi`, `uvicorn`, and `pydantic` even though `server.py` imported them, which would fail a judge running `uvicorn server:app` in a fresh `venv`.
-  2. `chat.js` rendered raw `textContent`, displaying literal `**bold**` asterisks and dense developer telemetry (`cost`, `route`, `kb_ids`) inside customer chat bubbles.
-  3. During Part B evaluation, `optimized.py` retrieved `kb-015` on **Q05** (*angry leaking bottle complaint*) and gave an empathetic refund answer—but omitted `kb-015`'s safety warning not to consume damaged bottles, and `cache.py`'s regex missed `"placing an order"` in **Q14**.
-- **How it was caught:** Manual 30-answer grading against `eval/expected.md`, live chat testing, and environment audit prior to final packaging.
-- **How it was fixed:** Added complete bounded dependencies to `requirements.txt` + `requirements-lock.txt`, implemented HTML-escaped Markdown formatting (`formatChatMarkdown`) with a collapsible responsive expand button and clean `Response time` display in `chat.js`, and honestly graded **Q05 as `BAD` (`14/15` vs Baseline `15/15`)** in `eval/manual_scores.md` instead of inflating scores or mutating evaluation data after seeing results.
+  1. Initial `requirements.txt` omitted `fastapi`, `uvicorn`, and `pydantic` needed by `server.py`.
+  2. `chat.js` rendered raw `textContent`, displaying literal `**` Markdown asterisks and developer token/route telemetry to shoppers.
+  3. Earlier `optimized.py` indexed only static `kb/*.yaml` files, leaving Brew Buddy unaware of exact storefront product prices/MRPs, active `offer.json` details, and explicit Customer Care contact channels, and on the initial `2026-12-13` evaluation pass **Improved** omitted `kb-015`'s *"do not consume leaking bottles"* safety warning on angry **Q05**.
+- **How it was caught:** Clean `.venv` dependency audit, live `/api/chat` browser checks, and manual 30-answer grading against `eval/expected.md`.
+- **How it was fixed:**
+  - Pinned complete runtime dependencies in `requirements.txt` and `requirements-lock.txt`.
+  - Added XSS-safe Markdown rendering (`formatChatMarkdown`) with a responsive expand toggle and clean `Response time` footer in `chat.js`.
+  - Extended `optimized.py` (while leaving `baseline.py` and `kb/*.yaml` untouched) to dynamically load `FRONTEND/data/products/*.json`, `offer.json`, and Customer Care details (`support@dailybrew.example`, `+91 80 4123 7890`, `/contact`) with combined SHA-256 cache invalidation (`_compute_runtime_kb_hash`) and expanded dynamic bypass patterns (`cache.py`).
+  - Graded honestly in `eval/manual_scores.md`: `14/15` vs `15/15` in the initial `2026-12-13` pass without altering questions/metrics, and **`15/15` (Improved) vs `14/15` (Baseline)** in the final `2026-12-14` evaluation where Baseline missed the **Q05** non-consumption warning.
 
 ---
 
 ## 2. Independent Decision Made Against the AI's Suggestion
 
-### Decision: Switching From Vite + React (`part-a-frontend/`) to Build-Free Vanilla HTML/CSS/JS Mounted in `server.py`
-- **What the AI initially built:** Following standard SPA habits, the AI first scaffolded a standalone React + Vite + Node project (`part-a-frontend/`) with separate dev ports (`5173`), separate npm dependency trees, and cartoon vector placeholders.
+### Decision: Replacing Vite + React (`part-a-frontend/`) With Build-Free Vanilla HTML/CSS/JS Mounted in `server.py`
+- **What the AI initially built:** The AI first scaffolded a separate React + Vite + Node project (`part-a-frontend/`) requiring Node.js, `npm install`, and a second dev port (`5173`), paired with cartoon vector placeholders and mixed single/multipack product images.
 - **Why I overruled it:**
-  1. Requiring judges to install a specific Node.js/npm version and run two separate servers (`npm run dev` + Python) creates cross-machine version friction and slows down the `<5`-minute evaluation requirement.
-  2. Serving `FRONTEND/` directly from FastAPI (`server.py`) inside a single Python virtual environment (`.venv`) gives judges **one command** to launch both the Part A storefront and live Part B Brew Buddy API on `http://127.0.0.1:8000`.
-  3. Replacing vector placeholders with lightweight WebP studio product photography (`14–24 KB`), adding a **Mobile Number** field in Sign-In/Sign-Up for realistic D2C checkout, and switching to clean extensionless URLs (`/shop`, `/product`, `/auth`) produced a cleaner storefront that is easier to inspect and explain in a live interview.
+  1. Asking reviewers to match Node/npm versions and run two servers slows down the assignment's `<5`-minute single-setup workflow.
+  2. Serving `FRONTEND/` directly from FastAPI (`server.py`) inside a single Python `.venv` launches both the Part A storefront and live Part B Brew Buddy API in one command (`uvicorn server:app --host 127.0.0.1 --port 8000`).
+  3. Replacing vector placeholders with lightweight compressed studio `.webp` photography across all `6` products (including a cohesive 6-pack carrier photo for **Mocha Cold Brew** matching **Classic** and **Hazelnut** 6-packs), capturing Mobile Number during Sign-In/Sign-Up, and keeping internal **Baseline** evaluations strictly server/CLI-side produced a cleaner customer-facing D2C storefront that is simpler to audit and defend in a live interview.

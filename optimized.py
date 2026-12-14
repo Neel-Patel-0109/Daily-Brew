@@ -32,6 +32,9 @@ KNOWLEDGE BASE:
 {kb}
 """
 
+DEFAULT_PRODUCTS_DIR = os.path.join("FRONTEND", "data", "products")
+DEFAULT_OFFER_PATH = os.path.join("FRONTEND", "data", "config", "offer.json")
+
 
 @dataclass(frozen=True)
 class KBEntry:
@@ -112,6 +115,268 @@ def load_kb_entries(kb_glob: str = config.KB_GLOB) -> List[KBEntry]:
     return entries
 
 
+def _load_sorted_product_dicts(products_dir: str = DEFAULT_PRODUCTS_DIR) -> List[Dict[str, Any]]:
+    """Load product JSON dictionaries from storefront data matching /api/products order."""
+    if not os.path.isdir(products_dir):
+        return []
+
+    order_path = os.path.join(products_dir, "index.json")
+    preferred_order: List[str] = []
+    if os.path.exists(order_path):
+        try:
+            with open(order_path, "r", encoding="utf-8") as fh:
+                loaded_order = json.load(fh)
+                if isinstance(loaded_order, list):
+                    preferred_order = [str(x) for x in loaded_order]
+        except Exception:
+            preferred_order = []
+
+    items: List[Dict[str, Any]] = []
+    for path in sorted(glob.glob(os.path.join(products_dir, "*.json"))):
+        if os.path.basename(path) == "index.json":
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+        except Exception:
+            continue
+        if isinstance(data, dict) and data.get("id") and data.get("name"):
+            items.append(data)
+
+    if preferred_order:
+        items.sort(
+            key=lambda p: (
+                preferred_order.index(p["id"]) if p["id"] in preferred_order else 999,
+                str(p.get("name", "")),
+            )
+        )
+    return items
+
+
+def load_catalog_kb_entries(
+    products_dir: str = DEFAULT_PRODUCTS_DIR,
+    offer_path: str = DEFAULT_OFFER_PATH,
+) -> List[KBEntry]:
+    """
+    Build retrieval-ready KB entries straight from live storefront product JSONs and
+    offer configuration so chatbot answers always match product pages.
+    """
+    products = _load_sorted_product_dicts(products_dir=products_dir)
+    if not products:
+        return []
+
+    entries: List[KBEntry] = []
+    catalog_lines: List[str] = []
+    product_names: List[str] = []
+
+    for prod in products:
+        pid = str(prod.get("id", "")).strip()
+        name = str(prod.get("name", "")).strip()
+        short_name = str(prod.get("shortName", "")).strip()
+        subtitle = str(prod.get("subtitle", "")).strip()
+        category = str(prod.get("category", "")).strip()
+        price = prod.get("price")
+        mrp = prod.get("mrp")
+        rating = prod.get("rating")
+        tagline = str(prod.get("tagline", "")).strip()
+        description = str(prod.get("description", "")).strip()
+
+        benefits = [str(b).strip() for b in (prod.get("benefits") or []) if str(b).strip()]
+        ingredients = [str(i).strip() for i in (prod.get("ingredients") or []) if str(i).strip()]
+        serve_steps = [str(s).strip() for s in (prod.get("howToServe") or []) if str(s).strip()]
+        faqs = [
+            f"Q: {f.get('q', '').strip()} A: {f.get('a', '').strip()}"
+            for f in (prod.get("faqs") or [])
+            if isinstance(f, dict) and f.get("q") and f.get("a")
+        ]
+
+        savings = ""
+        if isinstance(price, (int, float)) and isinstance(mrp, (int, float)) and mrp > price:
+            savings = f" (Save ₹{int(mrp - price)})"
+
+        price_line = f"Selling Price: ₹{price}, MRP: ₹{mrp}{savings}."
+        summary_line = f"- {name} ({category}, {subtitle}): Price ₹{price}, MRP ₹{mrp}. {tagline}"
+        catalog_lines.append(summary_line)
+        product_names.append(name)
+
+        text_parts = [
+            f"{name} ({short_name}, Category: {category}, Pack: {subtitle}).",
+            price_line,
+        ]
+        if rating is not None:
+            text_parts.append(f"Customer Rating: {rating}/5.")
+        if tagline:
+            text_parts.append(f"Summary: {tagline}")
+        if description:
+            text_parts.append(f"Description: {description}")
+        if benefits:
+            text_parts.append("Benefits: " + " | ".join(benefits))
+        if ingredients:
+            text_parts.append("Ingredients: " + ", ".join(ingredients) + ".")
+        if serve_steps:
+            text_parts.append("How to serve: " + " ".join(serve_steps))
+        if faqs:
+            text_parts.append("Product FAQs: " + " ".join(faqs))
+
+        text_body = " ".join(text_parts)
+        searchable = _build_searchable_text(
+            {
+                "topic": f"product {category}",
+                "title": f"{name} — Price, MRP, Ingredients, Benefits, Serving & Comparison",
+                "text": text_body,
+                "keywords": [
+                    name,
+                    short_name,
+                    category,
+                    subtitle,
+                    "price",
+                    "MRP",
+                    "cost",
+                    "ingredients",
+                    "benefits",
+                    "how to serve",
+                    "serving instructions",
+                    "difference between",
+                    "compare",
+                ],
+                "example_questions": [
+                    f"What is the price of {short_name or name}?",
+                    f"What is the MRP of {name}?",
+                    f"What are the ingredients and benefits of {short_name or name}?",
+                    f"How should I serve {short_name or name}?",
+                ],
+            }
+        )
+        entries.append(
+            KBEntry(
+                id=f"prod-{pid}",
+                topic="product-catalog",
+                title=f"{name} Details, Pricing & Serving",
+                text=text_body,
+                searchable_text=searchable,
+            )
+        )
+
+    # Read current offer configuration dynamically from offer.json
+    offer_summary = "No promotional offer configuration found."
+    if os.path.exists(offer_path):
+        try:
+            with open(offer_path, "r", encoding="utf-8") as fh:
+                offer = json.load(fh)
+            if isinstance(offer, dict):
+                if offer.get("enabled") is True:
+                    offer_summary = (
+                        f"Active Promotional Offer ({offer.get('title', 'Offer')}): "
+                        f"{offer.get('text', '')}. Promo code: {offer.get('code', 'N/A')} "
+                        f"({offer.get('discountPercent', '')}% discount). "
+                        f"Valid from {offer.get('startDate', '')} to {offer.get('endDate', '')}."
+                    )
+                else:
+                    offer_summary = (
+                        f"Configured offer '{offer.get('title', 'Offer')}' is currently disabled."
+                    )
+        except Exception:
+            offer_summary = "Promotional offer information is currently unavailable."
+
+    overview_text = (
+        f"Daily Brew currently has {len(products)} products available across Cold Brew, Coffee Beans, "
+        f"and Instant Coffee: " + " ".join(catalog_lines) + f" Current Offers: {offer_summary}"
+    )
+    overview_searchable = _build_searchable_text(
+        {
+            "topic": "catalog products prices offers",
+            "title": "Available Daily Brew Products, Prices, MRPs & Current Offers",
+            "text": overview_text,
+            "keywords": product_names
+            + [
+                "available products",
+                "what products are available",
+                "all products",
+                "menu",
+                "catalog",
+                "price list",
+                "MRP",
+                "current offers",
+                "offers available",
+                "discount",
+                "promo code",
+            ],
+            "example_questions": [
+                "What products are available?",
+                "What offers are currently available?",
+                "Show me all Daily Brew coffees and their prices.",
+                "Which coffee packs does Daily Brew sell?",
+            ],
+        }
+    )
+    entries.append(
+        KBEntry(
+            id="prod-catalog-overview",
+            topic="catalog-overview",
+            title="All Available Products, Prices & Active Offers",
+            text=overview_text,
+            searchable_text=overview_searchable,
+        )
+    )
+    return entries
+
+
+def build_customer_care_entries() -> List[KBEntry]:
+    """
+    Build dedicated order-status & Customer Care contact entry so order-tracking
+    and complaint questions always provide clear Daily Brew care contact details.
+    """
+    care_text = (
+        "Brew Buddy cannot look up live personal order records directly. For order status checks "
+        "('Where is my order?', 'My order hasn't arrived', 'Can you check my order status?'), "
+        "delayed shipments, or raising a complaint, please contact Daily Brew Customer Care directly "
+        "with your order number (for example, DB10231) or registered email/mobile number using these "
+        "contact details: Email: support@dailybrew.example | Customer Care Helpline: +91 80 4123 7890 "
+        "| Support Hours: Monday to Saturday, 9:00 AM - 7:00 PM IST | Support Page: /contact. "
+        "Standard orders dispatch in 1-2 business days and deliver in 3-7 business days depending "
+        "on pin code; check your SMS/email AWB tracking link first if your parcel has shipped."
+    )
+    care_searchable = _build_searchable_text(
+        {
+            "topic": "order support customer care complaints",
+            "title": "Order Status, Missing Delivery, Complaints & Customer Care Contact Details",
+            "text": care_text,
+            "keywords": [
+                "where is my order",
+                "order hasn't arrived",
+                "order not arrived",
+                "check order status",
+                "order status",
+                "contact customer care",
+                "customer care",
+                "customer support",
+                "helpline",
+                "phone number",
+                "support email",
+                "raise a complaint",
+                "complaint",
+                "issue with order",
+            ],
+            "example_questions": [
+                "Where is my order?",
+                "My order hasn't arrived.",
+                "Can you check my order status?",
+                "How can I contact customer care?",
+                "I want to raise a complaint.",
+            ],
+        }
+    )
+    return [
+        KBEntry(
+            id="care-order-support",
+            topic="customer-care",
+            title="Order Queries & Customer Care Contact Details",
+            text=care_text,
+            searchable_text=care_searchable,
+        )
+    ]
+
+
 def _hash_entries(entries: List[KBEntry]) -> str:
     """Fallback deterministic SHA-256 hash when custom in-memory KBEntry objects are passed."""
     hasher = hashlib.sha256()
@@ -122,19 +387,72 @@ def _hash_entries(entries: List[KBEntry]) -> str:
     return hasher.hexdigest()
 
 
+def _compute_runtime_kb_hash(
+    kb_glob: str,
+    products_dir: str,
+    offer_path: str,
+    extra_entries: List[KBEntry],
+) -> str:
+    """Compute SHA-256 across KB YAMLs plus live product JSONs, offer.json, and care info."""
+    hasher = hashlib.sha256()
+    hasher.update(cache.compute_kb_hash(kb_glob=kb_glob).encode("utf-8"))
+    hasher.update(b"\x00")
+
+    extra_paths: List[str] = []
+    if os.path.isdir(products_dir):
+        extra_paths.extend(sorted(glob.glob(os.path.join(products_dir, "*.json"))))
+    if os.path.exists(offer_path):
+        extra_paths.append(offer_path)
+
+    for path in extra_paths:
+        norm_path = os.path.normpath(path).replace("\\", "/")
+        hasher.update(norm_path.encode("utf-8"))
+        hasher.update(b"\x00")
+        with open(path, "rb") as fh:
+            hasher.update(fh.read())
+        hasher.update(b"\x00")
+
+    if extra_entries:
+        hasher.update(_hash_entries(extra_entries).encode("utf-8"))
+
+    return hasher.hexdigest()
+
+
 class KBRetriever:
-    """TF-IDF + cosine similarity retriever over Daily Brew KB entries."""
+    """TF-IDF + cosine similarity retriever over Daily Brew KB and storefront catalog entries."""
 
     def __init__(
         self,
         entries: Optional[List[KBEntry]] = None,
         kb_glob: str = config.KB_GLOB,
         kb_hash: Optional[str] = None,
+        include_storefront: Optional[bool] = None,
+        products_dir: str = DEFAULT_PRODUCTS_DIR,
+        offer_path: str = DEFAULT_OFFER_PATH,
     ) -> None:
         if entries is None:
-            self.entries = load_kb_entries(kb_glob=kb_glob)
-            # Compute KB fingerprint once at startup/reload rather than per question
-            self.kb_hash = kb_hash or cache.compute_kb_hash(kb_glob=kb_glob)
+            yaml_entries = load_kb_entries(kb_glob=kb_glob)
+            should_include_storefront = (
+                include_storefront
+                if include_storefront is not None
+                else (kb_glob == config.KB_GLOB and os.path.isdir(products_dir))
+            )
+            if should_include_storefront:
+                catalog_entries = load_catalog_kb_entries(
+                    products_dir=products_dir, offer_path=offer_path
+                )
+                care_entries = build_customer_care_entries()
+                self.entries = yaml_entries + catalog_entries + care_entries
+                self.kb_hash = kb_hash or _compute_runtime_kb_hash(
+                    kb_glob=kb_glob,
+                    products_dir=products_dir,
+                    offer_path=offer_path,
+                    extra_entries=care_entries,
+                )
+            else:
+                self.entries = yaml_entries
+                # Preserve exact YAML-only hash when testing custom kb_glob folders
+                self.kb_hash = kb_hash or cache.compute_kb_hash(kb_glob=kb_glob)
         else:
             self.entries = entries
             self.kb_hash = kb_hash or _hash_entries(self.entries)
@@ -205,8 +523,19 @@ _DEFAULT_CACHE: Optional[cache.VersionAwareCache] = None
 
 def _get_retriever() -> KBRetriever:
     global _DEFAULT_RETRIEVER
-    if _DEFAULT_RETRIEVER is None:
-        _DEFAULT_RETRIEVER = KBRetriever()
+    care_entries = build_customer_care_entries()
+    if os.path.isdir(DEFAULT_PRODUCTS_DIR):
+        current_hash = _compute_runtime_kb_hash(
+            kb_glob=config.KB_GLOB,
+            products_dir=DEFAULT_PRODUCTS_DIR,
+            offer_path=DEFAULT_OFFER_PATH,
+            extra_entries=care_entries,
+        )
+    else:
+        current_hash = cache.compute_kb_hash(kb_glob=config.KB_GLOB)
+
+    if _DEFAULT_RETRIEVER is None or _DEFAULT_RETRIEVER.kb_hash != current_hash:
+        _DEFAULT_RETRIEVER = KBRetriever(kb_hash=current_hash)
     return _DEFAULT_RETRIEVER
 
 
